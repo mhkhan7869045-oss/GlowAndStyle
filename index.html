@@ -1,103 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlowAndStyleCases</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 30px 15px;
-            text-align: center;
-            background: linear-gradient(135deg, #1f4068, #162447, #e43f5a);
-            background-attachment: fixed;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .container {
-            width: 100%;
-            max-width: 500px;
-            background: rgba(255, 255, 255, 0.90);
-            backdrop-filter: blur(10px);
-            padding: 35px 25px;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-        h1 {
-            color: #1a1a1a;
-            margin-bottom: 8px;
-            font-size: 28px;
-            letter-spacing: 0.5px;
-        }
-        .tagline {
-            color: #555;
-            font-size: 15px;
-            margin-bottom: 30px;
-        }
-        .product-card {
-            border-radius: 16px;
-            padding: 20px;
-            margin: 20px 0;
-            background: #ffffff;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-            border: 1px solid #eaeaea;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 25px rgba(228, 63, 90, 0.15);
-        }
-        .product-card h3 {
-            margin-top: 0;
-            color: #222;
-            font-size: 18px;
-        }
-        .product-card p {
-            color: #666;
-            font-size: 14px;
-        }
-        .btn {
-            display: inline-block;
-            background: linear-gradient(135deg, #e43f5a, #d63384);
-            color: white;
-            padding: 14px 30px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 15px;
-            margin-top: 15px;
-            box-shadow: 0 8px 20px rgba(228, 63, 90, 0.4);
-            transition: all 0.3s ease;
-        }
-        .btn:hover {
-            transform: scale(1.03);
-            box-shadow: 0 12px 25px rgba(228, 63, 90, 0.6);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow And Style | Online Store</title>
+<style>
+:root {
+  --pink:#f8e5eb;
+  --deep:#b85c79;
+  --gold:#c49a45;
+  --cream:#fffaf7;
+  --text:#49343b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+header {
+  background:linear-gradient(135deg,#f7dce5,#fff7ed);
+  text-align:center;
+  padding:35px 15px;
+  border-bottom:2px solid var(--gold);
+}
+.logo {
+  font-family:Georgia,serif;
+  color:#a77932;
+  font-size:34px;
+  margin:0;
+}
+header p {color:#805b65;margin:10px 0}
+nav {
+  background:#fff;
+  padding:14px 8px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 3px 12px #00000010;
+}
+nav a {
+  color:var(--deep);
+  text-decoration:none;
+  margin:7px 10px;
+  font-size:13px;
+  font-weight:bold;
+}
+.hero {
+  margin:22px auto;
+  max-width:1100px;
+  background:linear-gradient(120deg,#f5d9e2,#fff1df);
+  border:1px solid #dfbd79;
+  border-radius:18px;
+  padding:45px 20px;
+  text-align:center;
+}
+.hero h2 {
+  font-family:Georgia,serif;
+  font-size:30px;
+  color:#9d633c;
+}
+.hero p {line-height:1.7}
+.section {
+  max-width:1100px;
+  margin:35px auto;
+  padding:0 15px;
+}
+.section-title {
+  text-align:center;
+  font-family:Georgia,serif;
+  color:#a77932;
+  font-size:27px;
+  margin-bottom:22px;
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+.category {
+  background:#f8e5eb;
+  border:1px solid #dfbd79;
+  padding:22px 8px;
+  border-radius:14px;
+  text-align:center;
+  font-weight:bold;
+  color:#99546d;
+  text-decoration:none;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.card {
+  background:white;
+  border:1px solid #ead7b5;
+  border-radius:15px;
+  padding:14px;
+  text-align:center;
+  box-shadow:0 5px 18px #00000009;
+}
+.product-image {
+  height:175px;
+  background:linear-gradient(135deg,#f8e5eb,#fff5e8);
+  border-radius:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:48px;
+  color:#b88b45;
+}
+.card h3 {font-size:17px}
+.price {color:#a77932;font-weight:bold;font-size:19px}
+.btn {
+  display:inline-block;
+  background:linear-gradient(135deg,#c49a45,#e5c77f);
+  color:white;
+  text-decoration:none;
+  padding:12px 20px;
+  border-radius:25px;
+  font-weight:bold;
+  margin-top:8px;
+}
+.about {
+  background:#f8e5eb;
+  padding:30px 18px;
+  border-radius:15px;
+  text-align:center;
+  line-height:1.8;
+}
+footer {
+  background:#573d48;
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+  margin-top:40px;
+}
+footer a {color:#f5d58b}
+@media(min-width:650px) {
+  .categories {grid-template-columns:repeat(4,1fr)}
+  .hero h2 {font-size:40px}
+}
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>GlowAndStyleCases ✨</h1>
-        <p class="tagline">Exclusive & Aesthetic Phone Cases. Order directly via Telegram!</p>
+<header>
+  <h1 class="logo">Glow And Style ✨</h1>
+  <p>Beautiful Things • Beautiful Moments</p>
+  <p>Jewellery | Gifts | Lifestyle</p>
+</header>
 
-        <div class="product-card">
-            <h3>1. Minimalist Floral Phone Case</h3>
-            <p>High-quality print, sleek and durable protection for daily use.</p>
-            <a href="https://t.me/GlowAndStyleCases" class="btn" target="_blank">Order on Telegram</a>
-        </div>
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#categories">CATEGORIES</a>
+  <a href="#products">PRODUCTS</a>
+  <a href="#about">ABOUT</a>
+  <a href="#contact">CONTACT</a>
+</nav>
 
-        <div class="product-card">
-            <h3>2. Aesthetic Soft Pastel Case</h3>
-            <p>Premium matte finish, lightweight design with all-around edge defense.</p>
-            <a href="https://t.me/GlowAndStyleCases" class="btn" target="_blank">Order on Telegram</a>
-        </div>
+<section class="hero" id="home">
+  <h2>Welcome to Glow And Style</h2>
+  <p>Discover beautiful jewellery, thoughtful gifts and lovely lifestyle products.</p>
+  <a class="btn" href="#products">Explore Collection</a>
+</section>
 
+<section class="section" id="categories">
+  <h2 class="section-title">Our Collections</h2>
+  <div class="categories">
+    <a class="category" href="#products">💎 Jewellery</a>
+    <a class="category" href="#products">🎁 Gifts</a>
+    <a class="category" href="#products">🌙 Islamic Gifts</a>
+    <a class="category" href="#products">🌸 Lifestyle</a>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <h2 class="section-title">Featured Products</h2>
+  <div class="products">
+
+    <div class="card">
+      <div class="product-image">🌷</div>
+      <h3>Beautiful Hair Accessories</h3>
+      <p>Elegant designs for everyday beauty.</p>
+      <p class="price">Price: Coming Soon</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234">Order on Telegram</a>
     </div>
+
+    <div class="card">
+      <div class="product-image">💎</div>
+      <h3>Fashion Jewellery</h3>
+      <p>Beautiful pieces for special moments.</p>
+      <p class="price">Price: Coming Soon</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234">Order on Telegram</a>
+    </div>
+
+    <div class="card">
+      <div class="product-image">🎁</div>
+      <h3>Beautiful Gifts</h3>
+      <p>Thoughtful gifts for your loved ones.</p>
+      <p class="price">Price: Coming Soon</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234">Order on Telegram</a>
+    </div>
+
+    <div class="card">
+      <div class="product-image">📱</div>
+      <h3>Phone Cases</h3>
+      <p>Stylish cases for everyday use.</p>
+      <p class="price">Price: Coming Soon</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234">Order on Telegram</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <h2 class="section-title">About Glow And Style</h2>
+    <p>Welcome to Glow And Style! Explore beautiful products, lovely gifts and elegant accessories. We are here to make your shopping experience special.</p>
+  </div>
+</section>
+
+<section class="section" id="contact" style="text-align:center">
+  <h2 class="section-title">Want to Order?</h2>
+  <p>Contact us on Telegram for product details and orders.</p>
+  <a class="btn" href="https://t.me/Glowandstyle1234">Chat on Telegram</a>
+</section>
+
+<footer>
+  <p>Glow And Style ✨</p>
+  <p>Thank you for visiting our store!</p>
+  <p>© 2026 Glow And Style</p>
+</footer>
 
 </body>
 </html>
