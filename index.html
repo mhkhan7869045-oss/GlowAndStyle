@@ -1,622 +1,879 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glow And Style | Online Gift Store</title>
-<meta name="description" content="Shop beautiful personalized wedding gifts, Islamic gifts and customized keepsakes at Glow And Style.">
+<meta name="theme-color" content="#fff7f3">
+<title>Glow And Style | Online Store</title>
+<meta name="description" content="Shop beautiful personalized gifts, Islamic gifts and accessories at Glow And Style. Free delivery all over India.">
+
 <style>
 :root{
-  --pink:#a83262;
-  --light:#fff4f7;
-  --gold:#c49a48;
-  --dark:#39242d;
-  --green:#526b4b;
+  --bg-cream:#fff8f4;
+  --surface:#ffffff;
+  --surface-soft:#fdf1f5;
+  --rose:#a64669;
+  --rose-dark:#7d2f4c;
+  --gold:#b58645;
+  --gold-light:#e6cfa5;
+  --text:#3f2b32;
+  --muted:#775c65;
+  --border:#ead6c3;
+  --shadow:0 6px 20px rgba(63,43,50,0.08);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
+
+*{box-sizing:border-box;scroll-behavior:smooth}
+
+html,body{
   margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--dark);
-  background:#fffaf9;
+  padding:0;
+  overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--text);
+  background-color:var(--bg-cream);
 }
-body:before{
+
+/* Subtle yet clearly visible floral vines background across entire site */
+body::before{
   content:"";
   position:fixed;
   inset:0;
-  background:url("./images/floral-vines.png") center/cover no-repeat;
-  opacity:.12;
-  pointer-events:none;
   z-index:-1;
+  pointer-events:none;
+  background-color:var(--bg-cream);
+  background-image:
+    url("images/floral-vines.png"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23c58b9e' stroke-width='1.5'%3E%3Cpath d='M0 120 Q60 35 120 120 T240 120'/%3E%3Cpath d='M120 0 Q35 60 120 120 T120 240'/%3E%3Ccircle cx='60' cy='78' r='6' fill='%23e5b8c6'/%3E%3Ccircle cx='180' cy='162' r='6' fill='%23e5b8c6'/%3E%3Cpath d='M72 68 q14-16 24 0 q-10 16-24 0' fill='%23d8e5d0'/%3E%3Cpath d='M168 172 q-14 16-24 0 q10-16 24 0' fill='%23d8e5d0'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:380px auto,240px 240px;
+  background-position:center top;
+  opacity:0.26;
 }
-a{text-decoration:none;color:inherit}
-button{font:inherit;cursor:pointer}
-.topbar{
-  background:var(--dark);
-  color:white;
+
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+/* Top Trust Strip */
+.top-strip{
+  background:linear-gradient(90deg,#8b3857,#b05375);
+  color:#fff;
   text-align:center;
-  padding:9px;
-  font-size:13px;
-  letter-spacing:.5px;
+  font-size:12px;
+  font-weight:600;
+  padding:7px 12px;
+  letter-spacing:0.2px;
 }
-header{
-  background:#fffaf9;
-  padding:17px 5%;
+
+/* Sticky DeoDap-style Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,250,247,0.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 3px 14px rgba(63,43,50,0.06);
+}
+
+.header-inner{
+  max-width:1160px;
+  margin:0 auto;
+  padding:10px 14px;
+}
+
+.brand-row{
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  border-bottom:1px solid #f0dce3;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
 }
-.logo{
-  color:var(--pink);
-  font-family:Georgia,serif;
-  font-size:27px;
-  font-weight:bold;
-}
-.logo small{
+
+.brand-wrap{
+  text-decoration:none;
   display:block;
-  color:#987b80;
-  font:11px Arial,sans-serif;
-  letter-spacing:3px;
-  text-align:center;
-  margin-top:4px;
 }
-.header-actions{display:flex;gap:10px;align-items:center}
-.cart-button,.telegram-button{
-  border:0;
-  border-radius:25px;
-  padding:11px 17px;
-  background:var(--pink);
-  color:white;
-  font-weight:bold;
+
+.brand-name{
+  margin:0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(22px,5.8vw,32px);
+  line-height:1.1;
+  color:var(--gold);
+  font-weight:700;
 }
-.cart-button span{
-  background:white;
-  color:var(--pink);
-  border-radius:50%;
-  padding:3px 7px;
-  margin-left:5px;
+
+.brand-sub{
+  margin:2px 0 0;
+  font-size:11px;
+  color:var(--muted);
 }
-nav{
-  background:#fff;
+
+.header-cart-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 13px;
+  border-radius:999px;
+  border:1px solid var(--gold-light);
+  background:var(--surface);
+  color:var(--rose-dark);
+  font-weight:700;
+  font-size:13px;
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+.cart-badge{
+  background:var(--rose);
+  color:#fff;
+  border-radius:999px;
+  padding:2px 7px;
+  font-size:11px;
+  font-weight:700;
+}
+
+/* Search & Filter Bar */
+.search-row{
   display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:28px;
-  padding:14px 10px;
-  border-bottom:1px solid #f2e5e9;
+  gap:8px;
 }
-nav a{font-size:14px;font-weight:bold}
-nav a:hover{color:var(--pink)}
+
+.search-input{
+  flex:1;
+  min-width:0;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid #dcc4b1;
+  background:#fff;
+  color:var(--text);
+  font-size:14px;
+}
+
+.search-input:focus,.filter-select:focus{
+  outline:2px solid rgba(166,70,105,0.25);
+  border-color:var(--rose);
+}
+
+.filter-select{
+  max-width:155px;
+  padding:10px 10px;
+  border-radius:12px;
+  border:1px solid #dcc4b1;
+  background:#fff;
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+}
+
+/* Quick Nav */
+.quick-nav{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding-top:9px;
+  scrollbar-width:none;
+}
+.quick-nav::-webkit-scrollbar{display:none}
+
+.quick-nav a{
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  color:var(--rose);
+  background:rgba(253,241,245,0.9);
+  border:1px solid #efd3dd;
+  padding:5px 11px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+/* Main Container */
+.container{
+  max-width:1160px;
+  margin:0 auto;
+  padding:16px 14px 36px;
+}
+
+/* Hero Banner */
 .hero{
-  margin:22px auto;
-  width:92%;
-  min-height:300px;
-  border-radius:20px;
-  padding:50px 7%;
+  background:rgba(255,251,248,0.88);
+  border:1px solid var(--gold-light);
+  border-radius:18px;
+  padding:24px 18px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.hero h2{
+  margin:0 0 8px;
+  font-family:Georgia,serif;
+  font-size:clamp(22px,5.5vw,34px);
+  color:var(--gold);
+}
+
+.hero p{
+  margin:6px auto;
+  max-width:620px;
+  font-size:14px;
+  line-height:1.6;
+  color:var(--text);
+}
+
+.delivery-pill{
+  display:inline-block;
+  margin:10px 0 14px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:#f8eadc;
+  border:1px solid #e5c69b;
+  color:#784928;
+  font-size:12px;
+  font-weight:700;
+}
+
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:0;
+  border-radius:999px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,#b5783e,#d5b16a);
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
+  text-decoration:none;
+  box-shadow:0 4px 12px rgba(181,120,62,0.28);
+}
+
+.btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #d9c3c9;
+  border-radius:999px;
+  padding:11px 18px;
+  background:#f6ecef;
+  color:#5c3845;
+  font-weight:700;
+  font-size:13px;
+}
+
+/* Section Headings */
+.section{
+  margin-top:28px;
+}
+
+.section-head{
   display:flex;
   align-items:center;
-  background:linear-gradient(90deg,rgba(58,29,42,.88),rgba(58,29,42,.35)),
-  url("./images/floral-vines.png") center/cover;
-  color:white;
-}
-.hero-content{max-width:550px}
-.hero h1{
-  font-family:Georgia,serif;
-  font-size:clamp(32px,5vw,52px);
-  margin:0 0 15px;
-}
-.hero p{font-size:16px;line-height:1.7}
-.hero a{
-  display:inline-block;
-  margin-top:12px;
-  padding:13px 23px;
-  background:#fff;
-  color:var(--pink);
-  border-radius:25px;
-  font-weight:bold;
-}
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  width:92%;
-  margin:25px auto;
-}
-.feature{
-  text-align:center;
-  padding:17px 8px;
-  background:#fff;
-  border:1px solid #f0dce3;
-  border-radius:12px;
-  font-size:14px;
-  font-weight:bold;
-}
-.feature b{display:block;color:var(--pink);font-size:22px;margin-bottom:6px}
-.section{
-  width:92%;
-  max-width:1200px;
-  margin:45px auto;
-}
-.section-heading{text-align:center;margin-bottom:25px}
-.section-heading h2{
-  font: bold 30px Georgia,serif;
-  color:var(--pink);
-  margin:0 0 8px;
-}
-.section-heading p{color:#806c72;font-size:14px}
-.categories{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-}
-.category{
-  background:#fff;
-  border:1px solid #efdce3;
-  padding:22px 10px;
-  text-align:center;
-  border-radius:13px;
-  font-weight:bold;
-  color:var(--dark);
-  transition:.2s;
-}
-.category:hover{background:var(--light);transform:translateY(-3px)}
-.category span{display:block;font-size:28px;margin-bottom:9px}
-.shop-tools{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
   justify-content:space-between;
-  margin:22px 0;
+  gap:10px;
+  margin-bottom:14px;
 }
-.shop-tools input,.shop-tools select{
-  padding:13px;
-  border:1px solid #e6cbd5;
-  border-radius:10px;
-  background:white;
-  font-size:14px;
+
+.section-title{
+  margin:0;
+  font-family:Georgia,serif;
+  font-size:clamp(20px,5vw,26px);
+  color:var(--gold);
 }
-.shop-tools input{flex:1;min-width:180px}
-.shop-tools select{min-width:170px}
-.products{
+
+.reset-filter-btn{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.9);
+  color:var(--rose);
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* Category Cards */
+.categories-grid{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
 }
-.product{
-  background:white;
-  border:1px solid #efdee4;
-  border-radius:15px;
-  overflow:hidden;
+
+.category-card{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-decoration:none;
+  padding:15px 10px;
+  border-radius:14px;
+  background:rgba(253,238,244,0.9);
+  border:1px solid #e4c69c;
+  color:var(--rose-dark);
+  font-weight:700;
+  font-size:13px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.04);
+}
+
+.category-card.active{
+  background:var(--rose);
+  color:#fff;
+  border-color:var(--rose);
+}
+
+/* Product Grid */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.product-card{
+  min-width:0;
   display:flex;
   flex-direction:column;
-  box-shadow:0 4px 15px rgba(80,30,50,.05);
+  justify-content:space-between;
+  padding:11px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.92);
+  border:1px solid #ebd7b8;
+  box-shadow:var(--shadow);
 }
-.product img{
+
+.img-wrap{
+  position:relative;
   width:100%;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  background:#fff2f5;
+  height:155px;
+  border-radius:12px;
+  overflow:hidden;
+  background:#fff6f2;
+  border:1px solid #f3e4d8;
+  margin-bottom:10px;
 }
-.product-info{padding:15px;display:flex;flex-direction:column;flex:1}
-.product-tag{
-  font-size:11px;
-  color:var(--green);
-  font-weight:bold;
+
+.product-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.placeholder-box{
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  background:linear-gradient(145deg,#fceef3,#fff7f0);
+  color:var(--rose);
+}
+
+.placeholder-icon{
+  font-size:38px;
+  line-height:1;
+}
+
+.placeholder-text{
+  font-size:10px;
+  font-weight:700;
+  color:var(--muted);
   text-transform:uppercase;
-  margin-bottom:8px;
 }
-.product h3{font-size:16px;line-height:1.4;margin:0 0 9px}
-.product p{font-size:13px;line-height:1.5;color:#78666c;flex:1}
-.price{font-size:19px;font-weight:bold;color:var(--pink);margin:8px 0 13px}
-.product button{
-  border:0;
-  background:var(--pink);
-  color:white;
-  padding:12px;
-  border-radius:9px;
-  font-weight:bold;
-}
-.product button:hover,.cart-button:hover{background:#84264d}
-.about-box{
-  background:#fff;
-  border:1px solid #efdce3;
-  border-radius:16px;
-  padding:28px;
-  line-height:1.8;
-  text-align:center;
-}
-.contact-box{
-  background:var(--dark);
-  color:white;
-  text-align:center;
-  padding:35px 15px;
-  border-radius:16px;
-}
-.contact-box h2{font:30px Georgia,serif}
-.contact-box a{
+
+.cat-tag{
   display:inline-block;
-  margin-top:10px;
-  padding:13px 23px;
-  border-radius:25px;
-  background:#fff;
-  color:var(--pink);
-  font-weight:bold;
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted);
+  background:#fdf3ec;
+  padding:3px 8px;
+  border-radius:999px;
+  margin-bottom:6px;
 }
-footer{
-  background:#2d1e25;
-  color:#f8eaf0;
+
+.product-title{
+  margin:0 0 6px;
+  font-size:13px;
+  line-height:1.35;
+  color:var(--rose-dark);
+  min-height:35px;
+}
+
+.product-price{
+  font-size:15px;
+  font-weight:800;
+  color:#794e24;
+  margin-bottom:4px;
+}
+
+.free-ship-note{
+  font-size:11px;
+  color:#2e6f40;
+  font-weight:700;
+  margin:0 0 10px;
+}
+
+.add-cart-btn{
+  width:100%;
+  border:0;
+  border-radius:999px;
+  padding:10px 8px;
+  background:var(--rose);
+  color:#fff;
+  font-weight:700;
+  font-size:12px;
+}
+
+.add-cart-btn:active{
+  background:var(--rose-dark);
+}
+
+/* Cart Box */
+.cart-card{
+  background:rgba(255,255,255,0.92);
+  border:1px solid var(--gold-light);
+  border-radius:18px;
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+
+.cart-item{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px 0;
+  border-bottom:1px solid #f0e4dc;
+}
+
+.cart-item-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+}
+
+.cart-item-name{
+  font-size:13px;
+  font-weight:700;
+  color:var(--text);
+}
+
+.cart-item-price{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.cart-item-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.qty-box{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.qty-btn{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:0;
+  background:#f5dce6;
+  color:var(--rose-dark);
+  font-weight:800;
+  font-size:15px;
+}
+
+.remove-btn{
+  border:1px solid #f1c8c8;
+  background:#fff5f5;
+  color:#b02a2a;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.cart-summary{
+  margin-top:14px;
+  padding-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  text-align:right;
+}
+
+.cart-delivery-line{
+  font-size:13px;
+  color:#2e6f40;
+  font-weight:700;
+}
+
+.cart-total-line{
+  font-size:17px;
+  font-weight:800;
+  color:var(--text);
+}
+
+.cart-actions{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-top:14px;
+}
+
+.policy-note{
+  margin:12px 0 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--muted);
   text-align:center;
-  padding:22px 10px;
+}
+
+.status-msg{
+  margin-top:8px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--rose-dark);
+  text-align:center;
+  min-height:18px;
+}
+
+.empty-msg{
+  text-align:center;
+  color:var(--muted);
+  padding:14px 6px;
+  margin:0;
+  font-size:14px;
+}
+
+/* Info Cards */
+.info-card{
+  background:rgba(255,251,248,0.88);
+  border:1px solid #e4cda7;
+  border-radius:18px;
+  padding:20px 16px;
+  text-align:center;
+  line-height:1.7;
+  box-shadow:var(--shadow);
+}
+
+.info-card p{
+  margin:8px auto;
+  max-width:640px;
+  font-size:14px;
+}
+
+/* Footer */
+footer{
+  margin-top:34px;
+  padding:24px 14px;
+  text-align:center;
+  background:#4f3540;
+  color:#fff;
   font-size:13px;
   line-height:1.8;
 }
-.cart-panel{
-  display:none;
-  position:fixed;
-  z-index:20;
-  inset:0;
-  background:rgba(0,0,0,.48);
-  justify-content:flex-end;
+
+footer strong{
+  display:block;
+  font-family:Georgia,serif;
+  font-size:22px;
+  color:#f6d68c;
+  margin-bottom:4px;
 }
-.cart-panel.open{display:flex}
-.cart-content{
-  background:#fffaf9;
-  width:min(440px,100%);
-  height:100%;
-  overflow:auto;
-  padding:22px;
+
+@media(min-width:640px){
+  .categories-grid{grid-template-columns:repeat(4,1fr)}
+  .products-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .img-wrap{height:195px}
+  .cart-item{flex-direction:row;align-items:center;justify-content:space-between}
+  .cart-actions{flex-direction:row}
+  .cart-actions > *{flex:1}
 }
-.cart-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #ead6de;
-  padding-bottom:14px;
-}
-.cart-head h2{color:var(--pink);font-family:Georgia,serif}
-.close-cart{
-  border:0;background:#f5e5eb;border-radius:50%;
-  width:36px;height:36px;font-size:20px;
-}
-.cart-item{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  padding:15px 0;
-  border-bottom:1px solid #eee0e5;
-}
-.cart-item strong{font-size:14px}
-.cart-item small{display:block;color:#78666c;margin-top:6px}
-.quantity{display:flex;align-items:center;gap:9px;margin-top:8px}
-.quantity button{
-  border:0;background:#f4e4eb;border-radius:5px;
-  width:27px;height:27px;font-weight:bold;
-}
-.remove{
-  border:0;background:none;color:#b12b4d;
-  font-size:12px;margin-top:7px;
-}
-.cart-total{
-  display:flex;justify-content:space-between;
-  font-size:19px;font-weight:bold;padding:18px 0;
-}
-.checkout{
-  width:100%;padding:14px;border:0;border-radius:10px;
-  background:var(--green);color:white;font-weight:bold;
-}
-.cart-note{font-size:12px;color:#806c72;line-height:1.5}
-.empty{text-align:center;padding:35px 10px;color:#806c72}
-@media(max-width:850px){
-  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .categories{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:480px){
-  header{justify-content:center}
-  .header-actions{width:100%;justify-content:center}
-  nav{gap:17px}
-  .hero{padding:35px 7%;min-height:270px}
-  .features{grid-template-columns:1fr}
-  .products{gap:11px}
-  .product-info{padding:11px}
-  .product h3{font-size:14px}
-  .price{font-size:17px}
+
+@media(min-width:960px){
+  .products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .img-wrap{height:210px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="topbar">✨ FREE DELIVERY ALL OVER INDIA ✨</div>
+<div class="top-strip">
+  🚚 Free Delivery All Over India • Order Directly on Telegram
+</div>
 
-<header>
-  <a href="#" class="logo">Glow And Style
-    <small>GIFTS • LOVE • MEMORIES</small>
-  </a>
-  <div class="header-actions">
-    <a class="telegram-button" href="https://t.me/Glowandstyle1234" target="_blank">Telegram</a>
-    <button class="cart-button" onclick="openCart()">🛍️ Cart <span id="cart-count">0</span></button>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <div class="brand-row">
+      <a href="#home" class="brand-wrap">
+        <h1 class="brand-name">Glow And Style ✨</h1>
+        <p class="brand-sub">Beautiful Things • Beautiful Moments</p>
+      </a>
+      <a href="#cart" class="header-cart-btn" aria-label="Go to shopping cart">
+        🛒 Cart <span class="cart-badge" id="headerCartCount">0</span>
+      </a>
+    </div>
+
+    <div class="search-row">
+      <input id="search" class="search-input" type="search" placeholder="Search gifts, frames, Nikah sets, pens...">
+      <select id="categoryFilter" class="filter-select" aria-label="Filter by category">
+        <option value="All">All Categories</option>
+        <option value="Personalized Gifts">Personalized Gifts</option>
+        <option value="Islamic Gifts">Islamic Gifts</option>
+        <option value="LED Frames">LED Frames</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+    </div>
+
+    <nav class="quick-nav" aria-label="Quick navigation">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#cart">My Cart</a>
+      <a href="#about">About</a>
+      <a href="#contact">Telegram</a>
+    </nav>
   </div>
 </header>
 
-<nav>
-  <a href="#">Home</a>
-  <a href="#categories">Categories</a>
-  <a href="#products">Shop</a>
-  <a href="#about">About Us</a>
-  <a href="#contact">Contact</a>
-</nav>
+<main class="container">
+  <section class="hero" id="home">
+    <h2>Welcome to Glow And Style 💖</h2>
+    <p>Discover personalized gifts, Islamic gifts and elegant accessories crafted for your special moments.</p>
+    <p>Find Something Special. Gift Something Beautiful.</p>
+    <div class="delivery-pill">🚚 Free Delivery All Over India</div><br>
+    <a class="btn-primary" href="#products">Explore Collection</a>
+  </section>
 
-<section class="hero">
-  <div class="hero-content">
-    <h1>Make Every Moment Special</h1>
-    <p>Discover beautiful personalized gifts, elegant wedding keepsakes and thoughtful Islamic gifts. Choose something special for someone you love.</p>
-    <a href="#products">Explore Collection</a>
-  </div>
-</section>
+  <section class="section" id="categories">
+    <div class="section-head">
+      <h2 class="section-title">Shop By Category</h2>
+    </div>
+    <div class="categories-grid">
+      <a class="category-card" href="#products" data-category="Personalized Gifts">🎁 Personalized Gifts</a>
+      <a class="category-card" href="#products" data-category="Islamic Gifts">🌙 Islamic Gifts</a>
+      <a class="category-card" href="#products" data-category="LED Frames">✨ LED Frames</a>
+      <a class="category-card" href="#products" data-category="Accessories">💎 Accessories</a>
+    </div>
+  </section>
 
-<section class="features">
-  <div class="feature"><b>🎁</b>Beautiful Gifts</div>
-  <div class="feature"><b>🚚</b>Free Delivery Across India</div>
-  <div class="feature"><b>💖</b>Personalized With Love</div>
-</section>
+  <section class="section" id="products">
+    <div class="section-head">
+      <h2 class="section-title">Our Products</h2>
+      <button type="button" class="reset-filter-btn" id="resetFiltersBtn" onclick="resetFilters()">Show All</button>
+    </div>
+    <div class="products-grid" id="productList"></div>
+  </section>
 
-<section class="section" id="categories">
-  <div class="section-heading">
-    <h2>Shop By Category</h2>
-    <p>Find the perfect gift for every special moment</p>
-  </div>
-  <div class="categories">
-    <a class="category" href="#products" onclick="chooseCategory('Wedding Gifts')"><span>💍</span>Wedding Gifts</a>
-    <a class="category" href="#products" onclick="chooseCategory('Islamic Gifts')"><span>🕌</span>Islamic Gifts</a>
-    <a class="category" href="#products" onclick="chooseCategory('Personalized Gifts')"><span>🎀</span>Personalized Gifts</a>
-    <a class="category" href="#products" onclick="chooseCategory('Accessories')"><span>✨</span>Accessories</a>
-  </div>
-</section>
+  <section class="section" id="cart">
+    <div class="section-head">
+      <h2 class="section-title">Your Shopping Cart 🛒</h2>
+    </div>
+    <div class="cart-card">
+      <div id="cartItems">
+        <p class="empty-msg">Your cart is empty.</p>
+      </div>
 
-<section class="section" id="products">
-  <div class="section-heading">
-    <h2>Our Products</h2>
-    <p>Beautiful finds, selected for you</p>
-  </div>
+      <div class="cart-summary">
+        <div class="cart-delivery-line">Delivery: Free All Over India</div>
+        <div class="cart-total-line" id="cartTotal">Total: ₹0</div>
+      </div>
 
-  <div class="shop-tools">
-    <input type="search" id="search" placeholder="Search products..." oninput="renderProducts()">
-    <select id="category-filter" onchange="renderProducts()">
-      <option value="All">All Categories</option>
-      <option value="Wedding Gifts">Wedding Gifts</option>
-      <option value="Islamic Gifts">Islamic Gifts</option>
-      <option value="Personalized Gifts">Personalized Gifts</option>
-    </select>
-  </div>
+      <div class="cart-actions">
+        <button type="button" class="btn-primary" onclick="sendOrder()">Send Order via Telegram</button>
+        <button type="button" class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+      </div>
 
-  <div class="products" id="product-list"></div>
-</section>
+      <div class="status-msg" id="orderStatus"></div>
+      <p class="policy-note">
+        No online payment gateway on this site — prepare your order and share it on Telegram.<br>
+        Booking Confirmed Only After Payment. No Booking Without Payment.
+      </p>
+    </div>
+  </section>
 
-<section class="section" id="about">
-  <div class="section-heading"><h2>About Glow And Style</h2></div>
-  <div class="about-box">
-    Welcome to <strong>Glow And Style</strong> — your destination for beautiful gifts and special keepsakes.
-    We bring you personalized wedding gifts, Islamic gift collections and thoughtful products to make your celebrations memorable.
-    <br><strong>Every gift, chosen with love. ❤️</strong>
-  </div>
-</section>
+  <section class="section" id="about">
+    <div class="info-card">
+      <h2 class="section-title">About Glow And Style</h2>
+      <p>Welcome to Glow And Style! We bring you personalized gifts, Islamic gifts and lovely accessories for every special occasion.</p>
+      <p>Our aim is to make your special moments more beautiful. 💖</p>
+    </div>
+  </section>
 
-<section class="section" id="contact">
-  <div class="contact-box">
-    <h2>Need Help With Your Order?</h2>
-    <p>Message us on Telegram for product details, customization and booking.</p>
-    <a href="https://t.me/Glowandstyle1234" target="_blank">Visit Our Telegram</a>
-  </div>
-</section>
+  <section class="section" id="contact">
+    <div class="info-card">
+      <h2 class="section-title">Connect With Us 💌</h2>
+      <p>Explore our latest products, order details and updates directly on Telegram.</p>
+      <a class="btn-primary" href="https://t.me/Glowandstyle1234" target="_blank" rel="noopener noreferrer">
+        Visit Our Telegram Channel
+      </a>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <strong>Glow And Style</strong><br>
-  Beautiful Gifts • Special Memories<br>
-  © 2026 Glow And Style. All Rights Reserved.
+  <strong>Glow And Style ✨</strong>
+  <div>Beautiful Things • Beautiful Moments</div>
+  <div>Free Delivery All Over India</div>
+  <div>© 2026 Glow And Style. All Rights Reserved.</div>
 </footer>
 
-<div class="cart-panel" id="cart-panel" onclick="outsideClose(event)">
-  <div class="cart-content">
-    <div class="cart-head">
-      <h2>Your Shopping Cart</h2>
-      <button class="close-cart" onclick="closeCart()">×</button>
-    </div>
-    <div id="cart-items"></div>
-    <div class="cart-total">
-      <span>Total</span><span id="cart-total">₹0</span>
-    </div>
-    <p class="cart-note">Delivery is free across India. Products marked Price on Request will be confirmed with you before booking.</p>
-    <button class="checkout" onclick="sendOrder()">Send Order via Telegram</button>
-    <p class="cart-note">Telegram will open its sharing screen. Choose the Glow And Style contact or chat to send your order details.</p>
-  </div>
-</div>
-
 <script>
+const TELEGRAM_CHANNEL = "https://t.me/Glowandstyle1234";
+
+/* Exact product names, prices, and image filenames preserved */
 const products = [
   {
     id:1,
-    name:"Personalized Wedding LED Photo Frame – Design 1",
-    category:"Wedding Gifts",
+    name:"Personalized Wedding LED Photo Frame - Design 1",
+    category:"LED Frames",
     price:1299,
     image:"images/personalized-wedding-frame-led-1.JPG",
-    description:"Beautiful personalized LED wedding photo frame. A memorable gift for your loved ones. Free delivery."
+    icon:"🎁"
   },
   {
     id:2,
-    name:"Personalized Wedding LED Photo Frame – Design 2",
-    category:"Personalized Gifts",
+    name:"Personalized Wedding LED Photo Frame - Design 2",
+    category:"LED Frames",
     price:1299,
     image:"images/personalized-wedding-frame-led-2.JPG",
-    description:"Elegant customized LED photo frame for weddings and special occasions. Free delivery."
+    icon:"💝"
   },
   {
     id:3,
-    name:"Royal Customized Nikah Gift Set – Red",
+    name:"Royal Customized Nikah Gift Set - Red",
     category:"Islamic Gifts",
-    price:0,
+    price:null,
     image:"images/islamic-gift-set-red.JPG",
-    description:"Luxury velvet Nikah box, Nikah Nama book, Haq Mehr box, Qabool Hai pens and customized Nikah dupatta. Price on request."
+    icon:"🌙"
   },
   {
     id:4,
-    name:"Royal Customized Nikah Gift Set – Pink",
+    name:"Royal Customized Nikah Gift Set - Pink",
     category:"Islamic Gifts",
-    price:0,
+    price:null,
     image:"images/islamic-gift-set-pink.JPG",
-    description:"Premium personalized velvet Nikah gift set with names and Nikah date. Price on request."
+    icon:"🌸"
   },
   {
     id:5,
-    name:"Customized Nikah Pen – Single",
-    category:"Wedding Gifts",
+    name:"Customized Nikah Pen - Single",
+    category:"Accessories",
     price:399,
     image:"",
-    description:"A beautiful customized Nikah pen. Pair available for ₹799. Free delivery."
+    icon:"🖊️"
   },
   {
     id:6,
-    name:"Customized Nikah Pen – Pair",
-    category:"Wedding Gifts",
+    name:"Customized Nikah Pen - Pair",
+    category:"Accessories",
     price:799,
     image:"",
-    description:"Beautiful pair of customized Nikah pens, perfect for a special occasion. Free delivery."
+    icon:"🖊️"
   }
 ];
 
 let cart = [];
 
-function money(amount){
-  return "₹" + amount.toLocaleString("en-IN");
+function formatINR(value){
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
 }
 
-function renderProducts(){
-  const search = document.getElementById("search").value.toLowerCase();
-  const category = document.getElementById("category-filter").value;
-  const filtered = products.filter(p =>
-    (category === "All" || p.category === category) &&
-    (p.name.toLowerCase().includes(search) || p.description.toLowerCase().includes(search))
-  );
+function escapeHTML(str){
+  return String(str)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
 
-  const list = document.getElementById("product-list");
-  if(!filtered.length){
-    list.innerHTML = '<p class="empty">No products found. Try another search.</p>';
-    return;
+function renderPlaceholderHTML(icon){
+  return `
+    <div class="placeholder-box">
+      <span class="placeholder-icon">${escapeHTML(icon || "🎁")}</span>
+      <span class="placeholder-text">Glow And Style</span>
+    </div>
+  `;
+}
+
+function handleImageError(imgEl, icon){
+  const parent = imgEl.parentElement;
+  if(parent){
+    parent.innerHTML = renderPlaceholderHTML(icon);
   }
-
-  list.innerHTML = filtered.map(p => `
-    <article class="product">
-      ${p.image
-        ? `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">`
-        : `<div style="aspect-ratio:1/1;background:#fff0f4;display:grid;place-items:center;font-size:55px">🎁</div>`
-      }
-      <div class="product-info">
-        <div class="product-tag">${p.category}</div>
-        <h3>${p.name}</h3>
-        <p>${p.description}</p>
-        <div class="price">${p.price ? money(p.price) : "Price on Request"}</div>
-        <button onclick="addToCart(${p.id})">Add to Cart</button>
-      </div>
-    </article>
-  `).join("");
 }
 
-function chooseCategory(category){
-  document.getElementById("category-filter").value = category;
+function updateActiveCategoryChips(selectedCat){
+  document.querySelectorAll(".category-card").forEach(card => {
+    const isMatch = selectedCat !== "All" && card.dataset.category === selectedCat;
+    card.classList.toggle("active", isMatch);
+  });
+}
+
+function resetFilters(){
+  document.getElementById("search").value = "";
+  document.getElementById("categoryFilter").value = "All";
+  updateActiveCategoryChips("All");
   renderProducts();
 }
 
-function addToCart(id){
-  const product = products.find(p => p.id === id);
-  const existing = cart.find(item => item.id === id);
-  if(existing) existing.qty++;
-  else cart.push({...product,qty:1});
-  updateCart();
-  openCart();
-}
+function renderProducts(){
+  const searchTerm = document.getElementById("search").value.toLowerCase().trim();
+  const category = document.getElementById("categoryFilter").value;
+  updateActiveCategoryChips(category);
 
-function updateCart(){
-  document.getElementById("cart-count").textContent =
-    cart.reduce((sum,item)=>sum+item.qty,0);
+  const filtered = products.filter(product => {
+    const matchesSearch =
+      !searchTerm ||
+      product.name.toLowerCase().includes(searchTerm) ||
+      product.category.toLowerCase().includes(searchTerm);
+    const matchesCategory = category === "All" || product.category === category;
+    return matchesSearch && matchesCategory;
+  });
 
-  const items = document.getElementById("cart-items");
-  if(!cart.length){
-    items.innerHTML = '<div class="empty">Your cart is empty.<br>Explore our products and add your favourites!</div>';
-  }else{
-    items.innerHTML = cart.map(item => `
-      <div class="cart-item">
-        <div>
-          <strong>${item.name}</strong>
-          <small>${item.price ? money(item.price) : "Price on Request"}</small>
-          <div class="quantity">
-            <button onclick="changeQty(${item.id},-1)">−</button>
-            <span>${item.qty}</span>
-            <button onclick="changeQty(${item.id},1)">+</button>
-          </div>
-          <button class="remove" onclick="removeItem(${item.id})">Remove</button>
-        </div>
-        <strong>${item.price ? money(item.price*item.qty) : "Confirm price"}</strong>
-      </div>
-    `).join("");
-  }
+  const list = document.getElementById("productList");
 
-  const total = cart.reduce((sum,item)=>sum+(item.price*item.qty),0);
-  document.getElementById("cart-total").textContent = money(total);
-}
-
-function changeQty(id,change){
-  const item = cart.find(p=>p.id===id);
-  if(!item)return;
-  item.qty += change;
-  if(item.qty <= 0) cart = cart.filter(p=>p.id!==id);
-  updateCart();
-}
-
-function removeItem(id){
-  cart = cart.filter(p=>p.id!==id);
-  updateCart();
-}
-
-function openCart(){
-  document.getElementById("cart-panel").classList.add("open");
-}
-function closeCart(){
-  document.getElementById("cart-panel").classList.remove("open");
-}
-function outsideClose(event){
-  if(event.target.id==="cart-panel") closeCart();
-}
-
-function sendOrder(){
-  if(!cart.length){
-    alert("Your cart is empty. Please add a product first.");
+  if(!filtered.length){
+    list.innerHTML = '<p class="empty-msg" style="grid-column:1/-1;">No matching products found.</p>';
     return;
   }
 
-  let message = "Hello Glow And Style! I would like to place an order:\n\n";
-  cart.forEach((item,index)=>{
-    message += (index+1)+". "+item.name+
-      "\nQuantity: "+item.qty+
-      "\nPrice: "+(item.price ? money(item.price) : "Please confirm")+"\n\n";
-  });
+  list.innerHTML = filtered.map(product => {
+    const hasImage = typeof product.image === "string" && product.image.trim() !== "";
+    const mediaHTML = hasImage
+      ? `<img class="product-image" src="${escapeHTML(product.image.trim())}" alt="${escapeHTML(product.name)}" loading="lazy" onerror="handleImageError(this,'${escapeHTML(product.icon)}')">`
+      : renderPlaceholderHTML(product.icon);
 
-  const total = cart.reduce((sum,item)=>sum+(item.price*item.qty),0);
-  message += "Total (excluding items with price on request): "+money(total);
-  message += "\nDelivery: Free across India";
-  message += "\nPlease confirm availability and booking details.";
+    const priceDisplay = product.price === null ? "Price on Request" : formatINR(product.price);
 
-  const shareUrl = "https://t.me/share/url?url="+
-    encodeURIComponent("https://t.me/Glowandstyle1234")+
-    "&text="+encodeURIComponent(message);
-
-  window.open(shareUrl,"_blank");
+    return `
+      <article class="product-card">
+        <div>
+          <div class="img-wrap">${mediaHTML}</div>
+          <span class="cat-tag">${escapeHTML(product.category)}</span>
+          <h3 class="product-title">${escapeHTML(product.name)}</h3>
+          <div class="product-price">${priceDisplay}</div>
+          <p class="free-ship-note">🚚 Free Delivery All Over India</p>
+        </div>
+        <button type="button" class="add-cart-btn" onclick="addToCart(${product.id})">
+          Add to Cart +
+        </button>
+      </article>
+    `;
+  }).join("");
 }
 
-renderProducts();
-updateCart();
-</script>
-</body>
-</html>
+function addToCart(id){
+  const product = products.f
