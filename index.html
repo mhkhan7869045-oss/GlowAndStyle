@@ -4,221 +4,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Glow And Style | Online Store</title>
-
 <meta name="description" content="Discover beautiful personalized gifts, Islamic gifts, jewellery, accessories and lifestyle products at Glow And Style.">
 
 <style>
 :root {
-  --pink: #f8e5eb;
-  --deep: #b85c79;
-  --gold: #c49a45;
-  --cream: #fffaf7;
-  --text: #49343b;
+  --pink:#f8e5eb;
+  --deep:#a94f6d;
+  --gold:#c49a45;
+  --cream:#fffaf5;
+  --text:#49343b;
 }
 
 * {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--text);
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+
+/* Floral page decoration */
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("images/floral-vines.png");
+  background-size:cover;
+  background-position:center;
+  opacity:.13;
+  pointer-events:none;
+  z-index:-1;
 }
 
 header {
-  background: linear-gradient(135deg, #f7dce5, #fff7ed);
-  text-align: center;
-  padding: 42px 15px;
-  border-bottom: 2px solid var(--gold);
+  background:
+    linear-gradient(#fff1e8d9,#f8dce5d9),
+    url("images/floral-vines.png") center/cover;
+  text-align:center;
+  padding:48px 15px;
+  border-bottom:3px solid var(--gold);
 }
 
 .logo {
-  font-family: Georgia, serif;
-  color: #a77932;
-  font-size: 36px;
-  margin: 0;
+  font-family:Georgia,serif;
+  color:#a77932;
+  font-size:36px;
+  margin:0;
+  text-shadow:1px 2px 5px #ffffff;
 }
 
 header p {
-  color: #805b65;
-  margin: 10px 0;
-  font-size: 14px;
+  color:#805b65;
+  margin:10px 0;
+  font-size:14px;
 }
 
 nav {
-  background: white;
-  padding: 15px 5px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 3px 12px #00000010;
+  background:#fffaf5f2;
+  padding:15px 5px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 12px #00000010;
+  border-bottom:1px solid #ead7b5;
 }
 
 nav a {
-  color: var(--deep);
-  text-decoration: none;
-  margin: 7px 8px;
-  font-size: 12px;
-  font-weight: bold;
-  display: inline-block;
+  color:var(--deep);
+  text-decoration:none;
+  margin:7px 8px;
+  font-size:12px;
+  font-weight:bold;
+  display:inline-block;
 }
 
 .hero {
-  margin: 22px auto;
-  max-width: 1100px;
-  background: linear-gradient(120deg, #f5d9e2, #fff1df);
-  border: 1px solid #dfbd79;
-  border-radius: 18px;
-  padding: 55px 20px;
-  text-align: center;
+  margin:22px auto;
+  max-width:1100px;
+  background:
+    linear-gradient(120deg,#fff0e8dc,#f5d9e2dc),
+    url("images/floral-vines.png") center/cover;
+  border:2px solid #dfbd79;
+  border-radius:20px;
+  padding:65px 20px;
+  text-align:center;
+  box-shadow:0 7px 22px #8b536018;
 }
 
 .hero h2 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  color: #9d633c;
+  font-family:Georgia,serif;
+  font-size:30px;
+  color:#9d633c;
 }
 
 .hero p {
-  line-height: 1.8;
-  font-size: 15px;
+  line-height:1.8;
+  font-size:15px;
 }
 
 .btn {
-  display: inline-block;
-  background: linear-gradient(135deg, #c49a45, #e5c77f);
-  color: white;
-  text-decoration: none;
-  padding: 12px 22px;
-  border-radius: 25px;
-  font-weight: bold;
-  margin-top: 10px;
+  display:inline-block;
+  background:linear-gradient(135deg,#b77a36,#e5c77f);
+  color:white;
+  text-decoration:none;
+  padding:12px 22px;
+  border-radius:25px;
+  font-weight:bold;
+  margin-top:10px;
+  box-shadow:0 4px 10px #9b6c3825;
+}
+
+.btn:hover {
+  background:#a94f6d;
 }
 
 .section {
-  max-width: 1100px;
-  margin: 42px auto;
-  padding: 0 15px;
+  max-width:1100px;
+  margin:45px auto;
+  padding:0 15px;
 }
 
 .section-title {
-  text-align: center;
-  font-family: Georgia, serif;
-  color: #a77932;
-  font-size: 27px;
-  margin-bottom: 25px;
+  text-align:center;
+  font-family:Georgia,serif;
+  color:#a77932;
+  font-size:28px;
+  margin-bottom:25px;
 }
 
 .categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
 }
 
 .category {
-  background: var(--pink);
-  border: 1px solid #dfbd79;
-  padding: 24px 8px;
-  border-radius: 14px;
-  text-align: center;
-  font-weight: bold;
-  color: #99546d;
-  text-decoration: none;
-  transition: 0.3s;
+  background:linear-gradient(135deg,#f8e5eb,#fff3e5);
+  border:1px solid #dfbd79;
+  padding:24px 8px;
+  border-radius:15px;
+  text-align:center;
+  font-weight:bold;
+  color:#99546d;
+  text-decoration:none;
+  transition:.3s;
 }
 
 .category:hover {
-  background: #f2d2dd;
-  transform: translateY(-3px);
+  background:#f2d2dd;
+  transform:translateY(-3px);
 }
 
 .products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
 }
 
 .card {
-  background: white;
-  border: 1px solid #ead7b5;
-  border-radius: 15px;
-  padding: 20px 14px;
-  text-align: center;
-  box-shadow: 0 5px 18px #00000009;
+  background:#fffdfb;
+  border:1px solid #ead7b5;
+  border-radius:17px;
+  padding:16px 14px;
+  text-align:center;
+  box-shadow:0 5px 18px #0000000c;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 8px 22px #00000016;
 }
 
 .product-image {
-  height: 150px;
-  background: linear-gradient(135deg, #f8e5eb, #fff5e8);
-  border-radius: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 55px;
-  color: #b88b45;
+  width:100%;
+  height:220px;
+  background:linear-gradient(135deg,#f8e5eb,#fff5e8);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
 }
 
 .card h3 {
-  font-size: 17px;
-  color: #99546d;
+  font-size:17px;
+  color:#99546d;
 }
 
 .card p {
-  line-height: 1.6;
-  font-size: 14px;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.price {
+  font-size:19px !important;
+  color:#a77932;
+  font-weight:bold;
 }
 
 .about {
-  background: #f8e5eb;
-  padding: 30px 18px;
-  border: 1px solid #ead7b5;
-  border-radius: 15px;
-  text-align: center;
-  line-height: 1.8;
+  background:
+    linear-gradient(#fff0e8e8,#f8e5ebe8),
+    url("images/floral-vines.png") center/cover;
+  padding:35px 20px;
+  border:2px solid #ead7b5;
+  border-radius:18px;
+  text-align:center;
+  line-height:1.8;
 }
 
 .contact {
-  text-align: center;
-  line-height: 1.8;
+  text-align:center;
+  line-height:1.8;
 }
 
 footer {
-  background: #573d48;
-  color: white;
-  text-align: center;
-  padding: 28px 12px;
-  margin-top: 45px;
+  background:#573d48;
+  color:white;
+  text-align:center;
+  padding:30px 12px;
+  margin-top:45px;
+  border-top:3px solid var(--gold);
 }
 
 footer p {
-  margin: 9px 0;
-  font-size: 14px;
+  margin:9px 0;
+  font-size:14px;
 }
 
 footer .footer-name {
-  font-family: Georgia, serif;
-  font-size: 23px;
-  color: #f5d58b;
+  font-family:Georgia,serif;
+  font-size:25px;
+  color:#f5d58b;
 }
 
-@media (min-width: 650px) {
+@media(min-width:650px) {
   .categories {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns:repeat(4,1fr);
   }
-
   .hero h2 {
-    font-size: 40px;
+    font-size:40px;
   }
-
   nav a {
-    font-size: 14px;
-    margin: 7px 13px;
+    font-size:14px;
+    margin:7px 13px;
   }
 }
 </style>
@@ -227,7 +269,7 @@ footer .footer-name {
 <body>
 
 <header>
-  <h1 class="logo">Glow And Style ✨</h1>
+  <h1 class="logo">Glow And Style</h1>
   <p>Beautiful Things • Beautiful Moments</p>
   <p>Personalized Gifts | Islamic Gifts | Fashion | Accessories</p>
 </header>
@@ -241,30 +283,72 @@ footer .footer-name {
 </nav>
 
 <section class="hero" id="home">
-  <h2>Welcome to Glow And Style ✨</h2>
+  <h2>Welcome to Glow And Style</h2>
   <p>
     Discover beautiful gifts, personalized creations,
     elegant accessories and lovely lifestyle products.
   </p>
-  <p>Make Every Moment Special! 💖</p>
+  <p>Make Every Moment Special!</p>
   <a class="btn" href="#products">Explore Collection</a>
 </section>
 
 <section class="section" id="categories">
   <h2 class="section-title">Our Collections</h2>
-
   <div class="categories">
-    <a class="category" href="#products">💎 Jewellery</a>
-    <a class="category" href="#products">🎁 Personalized Gifts</a>
-    <a class="category" href="#products">🌙 Islamic Gifts</a>
-    <a class="category" href="#products">🌸 Accessories</a>
+    <a class="category" href="#products">Jewellery</a>
+    <a class="category" href="#products">Personalized Gifts</a>
+    <a class="category" href="#products">Islamic Gifts</a>
+    <a class="category" href="#products">Accessories</a>
   </div>
 </section>
 
 <section class="section" id="products">
   <h2 class="section-title">Our Products</h2>
-
   <div class="products">
+
+    <div class="card">
+      <div class="product-image">
+        <img src="images/personalized-wedding-frame-led-1.JPG" alt="Personalized Wedding LED Frame">
+      </div>
+      <h3>Personalized Wedding LED Frame</h3>
+      <p>A beautiful customized frame for your special memories.</p>
+      <p class="price">₹1,299</p>
+      <p>Free Delivery All Over India</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234" target="_blank">Order on Telegram</a>
+    </div>
+
+    <div class="card">
+      <div class="product-image">
+        <img src="images/personalized-wedding-frame-led-2.JPG" alt="Personalized Wedding LED Frame">
+      </div>
+      <h3>Personalized Wedding LED Frame</h3>
+      <p>A lovely personalized gift for weddings and anniversaries.</p>
+      <p class="price">₹1,299</p>
+      <p>Free Delivery All Over India</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234" target="_blank">Order on Telegram</a>
+    </div>
+
+    <div class="card">
+      <div class="product-image">
+        <img src="images/islamic-gift-set-red.JPG" alt="Red Royal Nikah Gift Set">
+      </div>
+      <h3>Royal Customized Nikah Gift Set – Red</h3>
+      <p>Luxury velvet gift set personalized with names and Nikah date.</p>
+      <p class="price">Price on Request</p>
+      <p>Free Delivery All Over India</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234" target="_blank">Ask for Price</a>
+    </div>
+
+    <div class="card">
+      <div class="product-image">
+        <img src="images/islamic-gift-set-pink.JPG" alt="Pink Royal Nikah Gift Set">
+      </div>
+      <h3>Royal Customized Nikah Gift Set – Pink</h3>
+      <p>A beautiful keepsake for a memorable Nikah ceremony.</p>
+      <p class="price">Price on Request</p>
+      <p>Free Delivery All Over India</p>
+      <a class="btn" href="https://t.me/Glowandstyle1234" target="_blank">Ask for Price</a>
+    </div>
 
     <div class="card">
       <div class="product-image">🎁</div>
@@ -315,7 +399,7 @@ footer .footer-name {
   <div class="about">
     <h2 class="section-title">About Glow And Style</h2>
     <p>
-      Welcome to Glow And Style! 💖
+      Welcome to Glow And Style!
       We bring you beautiful personalized gifts,
       Islamic gifts, jewellery, fashion accessories
       and unique lifestyle products.
@@ -328,7 +412,7 @@ footer .footer-name {
 </section>
 
 <section class="section contact" id="contact">
-  <h2 class="section-title">Connect With Us 💌</h2>
+  <h2 class="section-title">Connect With Us</h2>
   <p>
     Explore our latest products and updates on Telegram.
   </p>
@@ -338,9 +422,9 @@ footer .footer-name {
 </section>
 
 <footer>
-  <p class="footer-name">Glow And Style ✨</p>
+  <p class="footer-name">Glow And Style</p>
   <p>Beautiful Things • Beautiful Moments</p>
-  <p>Thank you for visiting our store! 💖</p>
+  <p>Thank you for visiting our store!</p>
   <p>© 2026 Glow And Style. All Rights Reserved.</p>
 </footer>
 
