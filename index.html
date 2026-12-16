@@ -53,7 +53,7 @@ main{max-width:1180px;margin:auto;padding:16px 14px 28px}
 .photo-placeholder{font-size:42px;color:var(--rose);background:linear-gradient(145deg,#fceef3,#fff7f0);width:100%;height:100%;display:grid;place-items:center}
 .cat-tag{display:inline-block;font-size:10px;font-weight:700;color:var(--muted);background:#fdf3ec;padding:4px 8px;border-radius:30px;margin-bottom:6px}
 .product-name{font-size:13px;line-height:1.4;color:var(--deep);margin:0 0 6px;min-height:36px}
-.price{font-size:16px;font-weight:800;color:#794e24;margin:4px 0}
+.price{font-size:16px;font-weight:800;color:#794e24;margin:4px 0;font-size:1.2rem;font-weight:800;color:#7d2f4c;background:#fff7f0;border:1px solid #ead6c3;border-radius:10px;display:inline-block;padding:6px 10px;margin:8px 0}
 .price-note{font-size:11px;color:var(--muted);margin:4px 0 9px;line-height:1.45}
 .card-actions{display:grid;grid-template-columns:1fr 38px;gap:7px;margin-top:8px}
 .add{border:0;border-radius:30px;background:#963653;color:#fff;padding:10px 7px;font-size:12px;font-weight:800;box-shadow:0 3px 9px #7d2f4c35}
@@ -159,30 +159,32 @@ function whatsappButton(p){
  return `<a class="wa-order" href="${whatsappOrderUrl(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">☘ Order on WhatsApp</a>`;
 }
 const products=[
- {id:"nikah-pen",name:"Customized Nikah Pen — Single",cat:"Accessories",price:449,icon:"🖊️",note:"Single customized pen. selling price ₹449"},
- {id:"ring-watch",name:"Stylish Ring Watch",cat:"Accessories",price:599,imgs:["images/ring-watch.jpg","images/ring-watch-collection.jpg"],icon:"💍",note:"selling price ₹599. Multiple designs and colours; confirm availability before ordering"},
- {id:"temp-bottle",name:"Temperature Display Bottle",cat:"Home & Lifestyle",price:500,imgs:["images/temperature-bottle-display.jpg","images/temperature-bottle-colours.jpg","images/personalized-temperature-bottles.jpg"],icon:"🥤",note:"selling price ₹500. Colours/designs subject to availability"},
- {id:"ja-namaz-single",name:"Personalized Name Ja-Namaz — Single",cat:"Islamic Gifts",price:899,icon:"🌙",note:"selling price ₹899"},
- {id:"ja-namaz-couple",name:"Personalized Name Ja-Namaz — Couple Set",cat:"Islamic Gifts",price:1799,icon:"🌙",note:"selling price ₹1,799"},
- {id:"nakado-dupatta",name:"Nakado Dupatta",cat:"Accessories",price:1899,icon:"🧣",note:"selling price ₹1,899"},
- {id:"blue-quran-box",name:"Blue Quran Box / Islamic Gift Set",cat:"Islamic Gifts",price:1699,icon:"📖",note:"selling price ₹1,699. Confirm exact colour/design before ordering"},
- {id:"diamond-watch-set",name:"Diamond Box Watch & Jewellery Gift Set",cat:"Accessories",price:999,icon:"🎁",note:"selling price ₹999. Please confirm available design"},
- {id:"round-crystal-frame",name:"Round Crystal-Style Customized Frame",cat:"Photo Frames",price:1499,icon:"🖼️",note:"selling price ₹1,499. Customization details to be confirmed"},
- {id:"crystal-frame-pair",name:"Personalized Crystal Frame Pair — Heart & Oval",cat:"Photo Frames",price:1699,icon:"💗",note:"selling price ₹1,699"},
- {id:"remote-light-pillow",name:"16-Colour Remote Light Pillow",cat:"Personalized Gifts",price:999,img:"images/heart-shaped-personalized-frames.jpg",icon:"💗",note:"selling price ₹999. Confirm colour/design availability"},
- {id:"rehal-quran",name:"Rehal Box with Quran Shareef",cat:"Islamic Gifts",price:2499,img:"images/red-quran-gift-box.png",icon:"📖",note:"selling price ₹2,499"},
- {id:"rotating-couple-frame",name:"Luxury Rotating Couple Photo Frame",cat:"Photo Frames",price:799,icon:"💞",note:"Selling price ₹799"},
- {id:"bottle-mugs",name:"Bottle + 3 Mugs Gift Set",cat:"Home & Lifestyle",price:699,icon:"☕",note:"selling price ₹699"},
- {id:"heart-name-gift",name:"Customized Heart Name Gift",cat:"Personalized Gifts",price:1399,img:"images/pink-heart-personalized-frame.jpg",icon:"💝",note:"selling price ₹1,399. Confirm personalization options"},
- {id:"resin-thumbs-frame",name:"Resin Thumbs Frame 9×12 with Metal Stand",cat:"Photo Frames",price:2800,icon:"🖼️",note:"selling price ₹2,800"},
- {id:"resin-chhalla-key",name:"Resin Chhalla Key",cat:"Personalized Gifts",price:449,icon:"🔑",note:"selling price ₹449"},
- {id:"wooden-led-frame",name:"Wooden LED Light Frame",cat:"Photo Frames",price:1199,icon:"✨",note:"selling price ₹1,199"},
- {id:"custom-led-frame",name:"Customized LED Gift Frame",cat:"Photo Frames",price:1599,img:"images/red-couple-photo-frame.jpg",icon:"💡",note:"selling price ₹1,599. Heart/round options; confirm colour and design"},
- {id:"heart-acrylic-standee",name:"Heart-Shaped Acrylic Standee",cat:"Personalized Gifts",price:2299,icon:"💗",note:"selling price ₹2,299"},
+ {id:"nikah-pen",name:"Customized Nikah Pen — Single",cat:"Accessories",price:449,icon:"🖊️",note:"Single customized pen"},
+ {id:"ring-watch",name:"Stylish Ring Watch",cat:"Accessories",price:599,imgs:["images/ring-watch.jpg","images/ring-watch-collection.jpg"],icon:"💍",note:"Multiple designs and colours; confirm availability before ordering"},
+ {id:"temp-bottle",name:"Temperature Display Bottle",cat:"Home & Lifestyle",price:500,imgs:["images/temperature-bottle-display.jpg","images/temperature-bottle-colours.jpg","images/personalized-temperature-bottles.jpg"],icon:"🥤",note:"Colours/designs subject to availability"},
+ {id:"ja-namaz-single",name:"Personalized Name Ja-Namaz — Single",cat:"Islamic Gifts",price:899,icon:"🌙",note:""},
+ {id:"ja-namaz-couple",name:"Personalized Name Ja-Namaz — Couple Set",cat:"Islamic Gifts",price:1799,icon:"🌙",note:""},
+ {id:"nakado-dupatta",name:"Nakado Dupatta",cat:"Accessories",price:1899,icon:"🧣",note:""},
+ {id:"blue-quran-box",name:"Blue Quran Box / Islamic Gift Set",cat:"Islamic Gifts",price:1699,icon:"📖",note:"Confirm exact colour/design before ordering"},
+ {id:"diamond-watch-set",name:"Diamond Box Watch & Jewellery Gift Set",cat:"Accessories",price:999,icon:"🎁",note:"Please confirm available design"},
+ {id:"round-crystal-frame",name:"Round Crystal-Style Customized Frame",cat:"Photo Frames",price:1499,icon:"🖼️",note:"Customization details to be confirmed"},
+ {id:"crystal-frame-pair",name:"Personalized Crystal Frame Pair — Heart & Oval",cat:"Photo Frames",price:1699,icon:"💗",note:""},
+ {id:"remote-light-pillow",name:"16-Colour Remote Light Pillow",cat:"Personalized Gifts",price:999,img:"images/heart-shaped-personalized-frames.jpg",icon:"💗",note:"Confirm colour/design availability"},
+ {id:"rehal-quran",name:"Rehal Box with Quran Shareef",cat:"Islamic Gifts",price:2499,img:"images/red-quran-gift-box.png",icon:"📖",note:""},
+ {id:"rotating-couple-frame",name:"Luxury Rotating Couple Photo Frame",cat:"Photo Frames",price:799,icon:"💞",note:"Supplier rate not recorded"},
+ {id:"bottle-mugs",name:"Bottle + 3 Mugs Gift Set",cat:"Home & Lifestyle",price:699,icon:"☕",note:""},
+ {id:"heart-name-gift",name:"Customized Heart Name Gift",cat:"Personalized Gifts",price:1399,img:"images/pink-heart-personalized-frame.jpg",icon:"💝",note:"Confirm personalization options"},
+ {id:"resin-thumbs-frame",name:"Resin Thumbs Frame 9×12 with Metal Stand",cat:"Photo Frames",price:2800,icon:"🖼️",note:""},
+ {id:"resin-chhalla-key",name:"Resin Chhalla Key",cat:"Personalized Gifts",price:449,icon:"🔑",note:""},
+ {id:"wooden-led-frame",name:"Wooden LED Light Frame",cat:"Photo Frames",price:1199,icon:"✨",note:""},
+ {id:"custom-led-frame",name:"Customized LED Gift Frame",cat:"Photo Frames",price:1599,img:"images/red-couple-photo-frame.jpg",icon:"💡",note:"Heart/round options; confirm colour and design"},
+ {id:"heart-acrylic-standee",name:"Heart-Shaped Acrylic Standee",cat:"Personalized Gifts",price:2299,icon:"💗",note:""},
  {id:"nikah-set-red",name:"Royal Customized Nikah Gift Set — Red",cat:"Islamic Gifts",price:null,img:"images/maroon-nikah-gift-set.jpg",icon:"🎀",note:"Price on request. Please ask on Telegram for current price and availability"},
  {id:"nikah-set-pink",name:"Royal Customized Nikah Gift Set — Pink",cat:"Islamic Gifts",price:null,icon:"🌸",note:"Price on request. Please ask on Telegram for current price and availability"},
  {id:"black-gold-islamic-set",name:"Black & Gold Islamic Gift Set",cat:"Islamic Gifts",price:null,img:"images/black-gold-islamic-gift-set.jpg",icon:"🌙",note:"Price on request. Confirm set contents and availability"},
  {id:"name-wall-decor",name:"Customized Name Wall Decor",cat:"Personalized Gifts",price:null,img:"images/custom-name-wall-decor.jpg",icon:"✨",note:"Price on request. Custom name and design details to be confirmed"},
  {id:"red-photo-frame",name:"Red Couple Photo LED Display",cat:"Photo Frames",price:null,img:"images/red-couple-photo-frame.jpg",icon:"💞",note:"Price on request. Ask for current supplier price and customization details"},
  {id:"led-gift-lamp",name:"Decorative LED Gift Lamp",cat:"Personalized Gifts",price:null,img:"images/red-led-gift-lamp.jpg",icon:"💡",note:"Price on request. Ask for current price and available designs"},
- {id:"khatm-bukhari-frame",name:"Khatm-e-Bukhari Customized Frame",cat:"Photo Frames",price:null,img:"images/customized-frame-gi
+ {id:"khatm-bukhari-frame",name:"Khatm-e-Bukhari Customized Frame",cat:"Photo Frames",price:null,img:"images/customized-frame-gift.jpg",icon:"🖼️",note:"Price on request. Confirm name, design and delivery details"},
+ 
+ {id:"gift-hamper",name:"Gift Hamper",cat:"Personalized Gifts",price:null,img:"images/gift-hamper.jpg",icon:"🎁",note:"Pric
