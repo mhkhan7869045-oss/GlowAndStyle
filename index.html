@@ -279,4 +279,257 @@ let wishlist=safeLoad("gas_wishlist",[]).filter(id=>products.some(p=>p.id===id))
 
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function
+
+function productImages(p){
+  return p.imgs || (p.img ? [p.img] : []);
+}
+
+function drawProducts(){
+  const grid=document.getElementById("productGrid");
+  if(!grid) return;
+
+  const term=(document.getElementById("search").value||"").toLowerCase();
+  const category=document.getElementById("filter").value;
+
+  const filtered=products.filter(p=>
+    p.name.toLowerCase().includes(term) &&
+    (category==="All" || p.cat===category)
+  );
+
+  if(!filtered.length){
+    grid.innerHTML='<div class="empty">No products found.</div>';
+    return;
+  }
+
+  grid.innerHTML=filtered.map(p=>{
+    const imgs=productImages(p);
+    const photo=imgs.length
+      ? `<img src="${esc(imgs[0])}" alt="${esc(p.name)}" data-image="${esc(p.id)}" onerror="this.style.display='none';this.parentElement.innerHTML='${p.icon||"🎁"}'">`
+      : `<div class="photo-placeholder">${p.icon||"🎁"}</div>`;
+
+    return `
+      <article class="card">
+        <div>
+          <div class="photo">${photo}</div>
+          <span class="cat-tag">${esc(p.cat)}</span>
+          <h3 class="product-name">${esc(p.name)}</h3>
+          <div class="price">${p.price===null?"Price on Request":money(p.price)}</div>
+          <p class="price-note">${esc(p.note||"")}</p>
+        </div>
+        <div>
+          <div class="card-actions">
+            <button class="add" data-add="${p.id}">Add to Cart</button>
+            <button class="heart" data-wish="${p.id}">${wishlist.includes(p.id)?"♥":"♡"}</button>
+          </div>
+          ${whatsappButton(p)}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function drawCart(){
+  const box=document.getElementById("cartItems");
+  let total=0;
+  let count=0;
+
+  if(!cart.length){
+    box.innerHTML='<div class="empty">Your cart is empty.</div>';
+  }else{
+    box.innerHTML=cart.map(item=>{
+      const p=products.find(x=>x.id===item.id);
+      if(!p) return "";
+      count+=item.qty;
+      if(p.price!==null) total+=p.price*item.qty;
+
+      return `
+        <div class="cart-row">
+          <div>
+            <div class="cart-name">${esc(p.name)}</div>
+            <div class="cart-meta">${p.price===null?"Price on request":money(p.price)+" each"}</div>
+            <div class="qty">
+              <button data-minus="${p.id}">−</button>
+              <strong>${item.qty}</strong>
+              <button data-plus="${p.id}">+</button>
+              <button class="remove" data-remove="${p.id}">Remove</button>
+            </div>
+          </div>
+          <strong>${p.price===null?"Confirm":money(p.price*item.qty)}</strong>
+        </div>`;
+    }).join("");
+  }
+
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("total").textContent="Total: "+money(total);
+  localStorage.setItem("gas_cart",JSON.stringify(cart));
+}
+
+function addToCart(id){
+  const item=cart.find(x=>x.id===id);
+  if(item) item.qty++;
+  else cart.push({id:id,qty:1});
+  drawCart();
+}
+
+function changeQty(id,amount){
+  const item=cart.find(x=>x.id===id);
+  if(!item) return;
+  item.qty+=amount;
+  cart=cart.filter(x=>x.qty>0);
+  drawCart();
+}
+
+function saveWishlist(){
+  localStorage.setItem("gas_wishlist",JSON.stringify(wishlist));
+}
+
+function openProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p) return;
+
+  const imgs=productImages(p);
+  let slide=0;
+
+  const modal=document.getElementById("imageModal");
+
+  function showSlide(){
+    const image=document.getElementById("modalImage");
+    image.style.display=imgs.length?"block":"none";
+    if(imgs.length) image.src=imgs[slide];
+
+    document.getElementById("slideCount").textContent=
+      imgs.length?(slide+1)+" / "+imgs.length:"No image available";
+
+    document.getElementById("modalTitle").textContent=p.name;
+    document.getElementById("modalPrice").textContent=
+      p.price===null?"Price on Request":money(p.price);
+    document.getElementById("modalNote").textContent=p.note||"";
+    document.getElementById("modalWhatsApp").href=whatsappOrderUrl(p);
+  }
+
+  document.getElementById("prevSlide").onclick=()=>{
+    if(imgs.length){
+      slide=(slide-1+imgs.length)%imgs.length;
+      showSlide();
+    }
+  };
+
+  document.getElementById("nextSlide").onclick=()=>{
+    if(imgs.length){
+      slide=(slide+1)%imgs.length;
+      showSlide();
+    }
+  };
+
+  showSlide();
+  modal.classList.add("open");
+}
+
+function sendOrder(){
+  if(!cart.length){
+    document.getElementById("status").textContent="Your cart is empty.";
+    return;
+  }
+
+  let msg="Hello Glow And Style! I want to place an order:\n\n";
+  let total=0;
+
+  cart.forEach(item=>{
+    const p=products.find(x=>x.id===item.id);
+    if(!p) return;
+
+    msg+=p.name+" × "+item.qty+" — ";
+    if(p.price===null){
+      msg+="Price on request\n";
+    }else{
+      msg+=money(p.price*item.qty)+"\n";
+      total+=p.price*item.qty;
+    }
+  });
+
+  msg+="\nTotal: "+money(total);
+  msg+="\nBooking Confirmed Only After Payment.";
+  msg+="\nNo Booking Without Payment.";
+
+  const url="https://t.me/share/url?url="+
+    encodeURIComponent(TG)+"&text="+encodeURIComponent(msg);
+
+  window.location.href=url;
+}
+
+document.getElementById("productGrid").addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]");
+  const wish=e.target.closest("[data-wish]");
+  const image=e.target.closest("[data-image]");
+
+  if(add){
+    addToCart(add.dataset.add);
+    return;
+  }
+
+  if(wish){
+    const id=wish.dataset.wish;
+    wishlist=wishlist.includes(id)
+      ? wishlist.filter(x=>x!==id)
+      : [...wishlist,id];
+    saveWishlist();
+    drawProducts();
+    return;
+  }
+
+  if(image) openProduct(image.dataset.image);
+});
+
+document.getElementById("cartItems").addEventListener("click",e=>{
+  const plus=e.target.closest("[data-plus]");
+  const minus=e.target.closest("[data-minus]");
+  const remove=e.target.closest("[data-remove]");
+
+  if(plus) changeQty(plus.dataset.plus,1);
+  if(minus) changeQty(minus.dataset.minus,-1);
+
+  if(remove){
+    cart=cart.filter(x=>x.id!==remove.dataset.remove);
+    drawCart();
+  }
+});
+
+document.getElementById("search").addEventListener("input",drawProducts);
+document.getElementById("filter").addEventListener("change",drawProducts);
+
+document.querySelectorAll(".category").forEach(el=>{
+  el.addEventListener("click",()=>{
+    document.getElementById("filter").value=el.dataset.cat;
+    drawProducts();
+  });
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  document.getElementById("search").value="";
+  document.getElementById("filter").value="All";
+  drawProducts();
+});
+
+document.getElementById("clearCart").addEventListener("click",()=>{
+  cart=[];
+  drawCart();
+});
+
+document.getElementById("sendOrder").addEventListener("click",sendOrder);
+
+document.getElementById("closeModal").addEventListener("click",()=>{
+  document.getElementById("imageModal").classList.remove("open");
+});
+
+document.getElementById("imageModal").addEventListener("click",e=>{
+  if(e.target.id==="imageModal"){
+    e.currentTarget.classList.remove("open");
+  }
+});
+
+drawProducts();
+drawCart();
+
+</script>
+</body>
+</html>
+
