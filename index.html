@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,11 +13,11 @@
 html,body{margin:0;min-height:100%;overflow-x:hidden;font-family:Arial,sans-serif;color:var(--ink)}
 html{background:var(--cream)}
 body{position:relative;min-height:100vh;background:transparent;padding-bottom:72px}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,248,244,.60),rgba(255,248,244,.60)),url("./images/floral-vines..png") center center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,248,244,.82),rgba(255,248,244,.82)),url("./images/floral-vines..png") center center/cover no-repeat}
 body>*{position:relative;z-index:1}
 button,input,select{font:inherit}button{cursor:pointer}
 .top-strip{background:linear-gradient(90deg,#84334f,#b05375);color:#fff;text-align:center;font-size:11px;font-weight:700;padding:8px 10px;letter-spacing:.2px}
-header{position:sticky;top:0;z-index:20;background:#fffaf7f5;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 3px 14px #3f2b3210}
+header{position:sticky;top:0;z-index:20;background:#fffaf7;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 3px 14px #3f2b3210}
 .header-inner{max-width:1180px;margin:auto;padding:10px 14px}
 .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{color:var(--gold);text-decoration:none;font:700 clamp(23px,5vw,32px) Georgia,serif}
@@ -31,7 +30,7 @@ header{position:sticky;top:0;z-index:20;background:#fffaf7f5;backdrop-filter:blu
 .search-row select{max-width:145px;font-size:12px}
 .nav{display:flex;gap:7px;overflow:auto;padding:10px 0 2px;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{white-space:nowrap;text-decoration:none;border:1px solid #efd3dd;border-radius:30px;background:#fdf1f5;color:var(--rose);font-weight:700;font-size:12px;padding:7px 11px}
+.nav a{white-space:nowrap;text-decoration:none;border:1px solid #d9a9b9;border-radius:30px;background:#fff;color:#8f3154;font-weight:800;font-size:12px;padding:8px 12px;box-shadow:0 2px 7px #3f2b3218}
 main{max-width:1180px;margin:auto;padding:16px 14px 28px}
 .hero{background:linear-gradient(135deg,#fffaf6f2,#fff1f5f2);border:1px solid var(--gold2);border-radius:20px;padding:28px 18px;text-align:center;box-shadow:var(--shadow)}
 .hero .eyebrow{font-size:11px;letter-spacing:2px;color:var(--rose);font-weight:700}
@@ -39,16 +38,16 @@ main{max-width:1180px;margin:auto;padding:16px 14px 28px}
 .hero p{font-size:14px;line-height:1.7;color:#654c54;max-width:650px;margin:8px auto}
 .hero .mini{font-size:12px;color:var(--deep);font-weight:700;margin:14px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:30px;padding:12px 20px;background:linear-gradient(135deg,#a65a72,#c78b54);color:white;text-decoration:none;font-weight:700;font-size:13px}
-.btn-outline{border:1px solid #d9c3c9;background:#fff6f8;color:var(--deep);border-radius:30px;padding:10px 16px;font-weight:700}
+.btn-outline{border:1px solid #bd8b9b;background:#fff;color:#70233f;border-radius:30px;padding:10px 16px;font-weight:800;box-shadow:0 2px 7px #3f2b3218}
 .section{margin-top:27px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 .section-title{font:700 clamp(20px,5vw,26px) Georgia,serif;color:var(--gold);margin:0}
 .subtle{font-size:12px;color:var(--muted);line-height:1.6}
 .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.category{border:1px solid #e4c69c;border-radius:15px;background:#fdf0f4ed;color:var(--deep);padding:15px 9px;text-align:center;font-size:13px;font-weight:700;text-decoration:none}
+.category{border:1px solid #e4c69c;border-radius:15px;background:#fff4f7;color:var(--deep);padding:15px 9px;text-align:center;font-size:13px;font-weight:700;text-decoration:none}
 .category.active{background:var(--rose);color:white}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{min-width:0;display:flex;flex-direction:column;justify-content:space-between;background:#ffffffed;border:1px solid #ebd7b8;border-radius:17px;padding:10px;box-shadow:var(--shadow)}
+.card{min-width:0;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1px solid #ebd7b8;border-radius:17px;padding:10px;box-shadow:var(--shadow)}
 .photo{height:158px;width:100%;border-radius:12px;overflow:hidden;background:#fff6f2;border:1px solid #f3e4d8;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
 .photo img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
 .photo-placeholder{font-size:42px;color:var(--rose);background:linear-gradient(145deg,#fceef3,#fff7f0);width:100%;height:100%;display:grid;place-items:center}
@@ -57,14 +56,14 @@ main{max-width:1180px;margin:auto;padding:16px 14px 28px}
 .price{font-size:16px;font-weight:800;color:#794e24;margin:4px 0}
 .price-note{font-size:11px;color:var(--muted);margin:4px 0 9px;line-height:1.45}
 .card-actions{display:grid;grid-template-columns:1fr 38px;gap:7px;margin-top:8px}
-.add{border:0;border-radius:30px;background:var(--rose);color:white;padding:10px 7px;font-size:12px;font-weight:700}
-.heart{border:1px solid #e7c8d2;border-radius:50%;background:#fff6f8;color:var(--rose);font-size:17px}
+.add{border:0;border-radius:30px;background:#963653;color:#fff;padding:10px 7px;font-size:12px;font-weight:800;box-shadow:0 3px 9px #7d2f4c35}
+.heart{border:1px solid #d7a8b8;border-radius:50%;background:#fff;color:#963653;font-size:17px;box-shadow:0 2px 7px #3f2b3218}
 .wa-order{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:8px;padding:11px 12px;border:1px solid #b7e2c8;border-radius:30px;background:linear-gradient(135deg,#25d366,#159b50);color:#fff;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 4px 12px #159b5030}
 .wa-order:active{transform:scale(.98)}
 .modal-wa{margin-top:12px}
-.info{background:#fffaf7ed;border:1px solid #e4cda7;border-radius:18px;padding:18px 15px;text-align:center;line-height:1.7;box-shadow:var(--shadow)}
+.info{background:#fffaf7;border:1px solid #e4cda7;border-radius:18px;padding:18px 15px;text-align:center;line-height:1.7;box-shadow:var(--shadow)}
 .info p{font-size:13px}
-.panel{background:#ffffffed;border:1px solid var(--gold2);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+.panel{background:#fff;border:1px solid var(--gold2);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
 .cart-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #f0e4dc}
 .cart-name{font-size:13px;font-weight:700}
 .cart-meta{font-size:11px;color:var(--muted);margin-top:4px}
@@ -78,7 +77,7 @@ main{max-width:1180px;margin:auto;padding:16px 14px 28px}
 footer{background:#4f3540;color:white;text-align:center;padding:24px 14px;margin-top:30px;font-size:12px;line-height:1.9}
 footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
 .floating{position:fixed;right:14px;bottom:84px;z-index:25;background:#229e5b;color:white;border-radius:50px;padding:12px 15px;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 5px 18px #0002}
-.bottom-nav{position:fixed;z-index:24;bottom:0;left:0;right:0;background:#fffaf7f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+.bottom-nav{position:fixed;z-index:24;bottom:0;left:0;right:0;background:#fffaf7;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 .bottom-nav a{color:var(--deep);text-decoration:none;text-align:center;font-size:10px;font-weight:700}
 .bottom-nav span{display:block;font-size:18px;margin-bottom:2px}
 .modal{display:none;position:fixed;inset:0;background:#1c1016d9;z-index:50;align-items:center;justify-content:center;padding:16px}
@@ -86,10 +85,7 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
 .modal-box{background:#fffaf7;border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:15px}
 .modal-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .modal-close{border:0;border-radius:50%;width:34px;height:34px;background:#f5dce6;color:var(--deep);font-size:20px}
-.modal-gallery{display:flex;align-items:center;gap:7px}
-.modal-img{width:100%;max-height:55vh;object-fit:contain;background:#fff;border-radius:12px;margin-top:10px;flex:1;min-width:0;touch-action:pan-y;transition:transform .2s ease;cursor:zoom-in}
-.modal-img.zoomed{transform:scale(1.35);cursor:zoom-out}
-.modal-gallery button{padding:8px 12px}
+.modal-gallery{display:flex;align-items:center;gap:7px}.modal-img{width:100%;max-height:55vh;object-fit:contain;background:#fff;border-radius:12px;margin-top:10px;flex:1;min-width:0;touch-action:pan-y;transition:transform .2s ease;cursor:zoom-in}.modal-img.zoomed{transform:scale(1.35);cursor:zoom-out}.modal-gallery button{padding:8px 12px}
 .modal-title{font:700 20px Georgia,serif;color:var(--deep);margin:12px 0 5px}
 .toast{min-height:18px;color:var(--rose);font-size:12px;text-align:center;margin-top:8px}
 @media(min-width:640px){.categories{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.photo{height:195px}.cart-actions{flex-direction:row}.cart-actions>*{flex:1}}
@@ -163,32 +159,30 @@ function whatsappButton(p){
  return `<a class="wa-order" href="${whatsappOrderUrl(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">☘ Order on WhatsApp</a>`;
 }
 const products=[
- {id:"nikah-pen",name:"Customized Nikah Pen — Single",cat:"Accessories",price:449,icon:"🖊️",note:"Single customized pen."},
- {id:"ring-watch",name:"Stylish Ring Watch",cat:"Accessories",price:599,imgs:["images/ring-watch.jpg","images/ring-watch-collection.jpg"],icon:"💍",note:"Multiple designs and colours; confirm availability before ordering."},
- {id:"temp-bottle",name:"Temperature Display Bottle",cat:"Home & Lifestyle",price:500,imgs:["images/temperature-bottle-display.jpg","images/temperature-bottle-colours.jpg","images/personalized-temperature-bottles.jpg"],icon:"🥤",note:"Colours/designs subject to availability."},
- {id:"ja-namaz-single",name:"Personalized Name Ja-Namaz — Single",cat:"Islamic Gifts",price:899,icon:"🌙",note:"Personalized single ja-namaz."},
- {id:"ja-namaz-couple",name:"Personalized Name Ja-Namaz — Couple Set",cat:"Islamic Gifts",price:1799,icon:"🌙",note:"Personalized couple set."},
- {id:"nakado-dupatta",name:"Nakado Dupatta",cat:"Accessories",price:1899,icon:"🧣",note:""},
- {id:"blue-quran-box",name:"Blue Quran Box / Islamic Gift Set",cat:"Islamic Gifts",price:1699,icon:"📖",note:"Confirm exact colour/design before ordering."},
- {id:"diamond-watch-set",name:"Diamond Box Watch & Jewellery Gift Set",cat:"Accessories",price:999,icon:"🎁",note:"Please confirm available design."},
- {id:"round-crystal-frame",name:"Round Crystal-Style Customized Frame",cat:"Photo Frames",price:1499,icon:"🖼️",note:"Customization details to be confirmed."},
- {id:"crystal-frame-pair",name:"Personalized Crystal Frame Pair — Heart & Oval",cat:"Photo Frames",price:1699,icon:"💗",note:""},
- {id:"remote-light-pillow",name:"16-Colour Remote Light Pillow",cat:"Personalized Gifts",price:999,img:"images/heart-shaped-personalized-frames.jpg",icon:"💗",note:"Confirm colour/design availability."},
- {id:"rehal-quran",name:"Rehal Box with Quran Shareef",cat:"Islamic Gifts",price:2499,img:"images/red-quran-gift-box.png",icon:"📖",note:""},
- {id:"rotating-couple-frame",name:"Luxury Rotating Couple Photo Frame",cat:"Photo Frames",price:799,icon:"💞",note:""},
- {id:"bottle-mugs",name:"Bottle + 3 Mugs Gift Set",cat:"Home & Lifestyle",price:699,icon:"☕",note:""},
- {id:"heart-name-gift",name:"Customized Heart Name Gift",cat:"Personalized Gifts",price:1399,img:"images/pink-heart-personalized-frame.jpg",icon:"💝",note:"Confirm personalization options."},
- {id:"resin-thumbs-frame",name:"Resin Thumbs Frame 9×12 with Metal Stand",cat:"Photo Frames",price:2800,icon:"🖼️",note:""},
- {id:"resin-chhalla-key",name:"Resin Chhalla Key",cat:"Personalized Gifts",price:449,icon:"🔑",note:""},
- {id:"wooden-led-frame",name:"Wooden LED Light Frame",cat:"Photo Frames",price:1199,icon:"✨",note:""},
- {id:"custom-led-frame",name:"Customized LED Gift Frame",cat:"Photo Frames",price:1599,img:"images/red-couple-photo-frame.jpg",icon:"💡",note:"Heart/round options; confirm colour and design."},
- {id:"heart-acrylic-standee",name:"Heart-Shaped Acrylic Standee",cat:"Personalized Gifts",price:2299,icon:"💗",note:""},
- {id:"nikah-set-red",name:"Royal Customized Nikah Gift Set — Red",cat:"Islamic Gifts",price:null,img:"images/maroon-nikah-gift-set.jpg",icon:"🎀",note:"Price on request. Please ask on Telegram for current price and availability."},
- {id:"nikah-set-pink",name:"Royal Customized Nikah Gift Set — Pink",cat:"Islamic Gifts",price:null,icon:"🌸",note:"Price on request. Please ask on Telegram for current price and availability."},
- {id:"black-gold-islamic-set",name:"Black & Gold Islamic Gift Set",cat:"Islamic Gifts",price:null,img:"images/black-gold-islamic-gift-set.jpg",icon:"🌙",note:"Price on request. Confirm set contents and availability."},
- {id:"name-wall-decor",name:"Customized Name Wall Decor",cat:"Personalized Gifts",price:null,img:"images/custom-name-wall-decor.jpg",icon:"✨",note:"Price on request. Custom name and design details to be confirmed."},
- {id:"red-photo-frame",name:"Red Couple Photo LED Display",cat:"Photo Frames",price:null,img:"images/red-couple-photo-frame.jpg",icon:"💞",note:"Price on request. Ask for current price and customization details."},
- {id:"led-gift-lamp",name:"Decorative LED Gift Lamp",cat:"Personalized Gifts",price:null,img:"images/red-led-gift-lamp.jpg",icon:"💡",note:"Price on request. Ask for current price and available designs."},
- {id:"khatm-bukhari-frame",name:"Khatm-e-Bukhari Customized Frame",cat:"Photo Frames",price:null,img:"images/customized-frame-gift.jpg",icon:"🖼️",note:"Price on request. Confirm name, design and delivery details."},
- {id:"gift-hamper",name:"Gift Hamper",cat:"Personalized Gifts",price:null,img:"images/gift-hamper.jpg",icon:"🎁",note:"Price on request. Contents and availability to be confirmed."},
- {id:"gold-name-decor",name:"Gold Name Decor",cat:"Personalized Gifts",price:null,img:"images/gold-name-decor.jpg",icon:"✨",note:"Price on reques
+ {id:"nikah-pen",name:"Customized Nikah Pen — Single",cat:"Accessories",price:449,icon:"🖊️",note:"Single customized pen. selling price ₹449"},
+ {id:"ring-watch",name:"Stylish Ring Watch",cat:"Accessories",price:599,imgs:["images/ring-watch.jpg","images/ring-watch-collection.jpg"],icon:"💍",note:"selling price ₹599. Multiple designs and colours; confirm availability before ordering"},
+ {id:"temp-bottle",name:"Temperature Display Bottle",cat:"Home & Lifestyle",price:500,imgs:["images/temperature-bottle-display.jpg","images/temperature-bottle-colours.jpg","images/personalized-temperature-bottles.jpg"],icon:"🥤",note:"selling price ₹500. Colours/designs subject to availability"},
+ {id:"ja-namaz-single",name:"Personalized Name Ja-Namaz — Single",cat:"Islamic Gifts",price:899,icon:"🌙",note:"selling price ₹899"},
+ {id:"ja-namaz-couple",name:"Personalized Name Ja-Namaz — Couple Set",cat:"Islamic Gifts",price:1799,icon:"🌙",note:"selling price ₹1,799"},
+ {id:"nakado-dupatta",name:"Nakado Dupatta",cat:"Accessories",price:1899,icon:"🧣",note:"selling price ₹1,899"},
+ {id:"blue-quran-box",name:"Blue Quran Box / Islamic Gift Set",cat:"Islamic Gifts",price:1699,icon:"📖",note:"selling price ₹1,699. Confirm exact colour/design before ordering"},
+ {id:"diamond-watch-set",name:"Diamond Box Watch & Jewellery Gift Set",cat:"Accessories",price:999,icon:"🎁",note:"selling price ₹999. Please confirm available design"},
+ {id:"round-crystal-frame",name:"Round Crystal-Style Customized Frame",cat:"Photo Frames",price:1499,icon:"🖼️",note:"selling price ₹1,499. Customization details to be confirmed"},
+ {id:"crystal-frame-pair",name:"Personalized Crystal Frame Pair — Heart & Oval",cat:"Photo Frames",price:1699,icon:"💗",note:"selling price ₹1,699"},
+ {id:"remote-light-pillow",name:"16-Colour Remote Light Pillow",cat:"Personalized Gifts",price:999,img:"images/heart-shaped-personalized-frames.jpg",icon:"💗",note:"selling price ₹999. Confirm colour/design availability"},
+ {id:"rehal-quran",name:"Rehal Box with Quran Shareef",cat:"Islamic Gifts",price:2499,img:"images/red-quran-gift-box.png",icon:"📖",note:"selling price ₹2,499"},
+ {id:"rotating-couple-frame",name:"Luxury Rotating Couple Photo Frame",cat:"Photo Frames",price:799,icon:"💞",note:"Selling price ₹799"},
+ {id:"bottle-mugs",name:"Bottle + 3 Mugs Gift Set",cat:"Home & Lifestyle",price:699,icon:"☕",note:"selling price ₹699"},
+ {id:"heart-name-gift",name:"Customized Heart Name Gift",cat:"Personalized Gifts",price:1399,img:"images/pink-heart-personalized-frame.jpg",icon:"💝",note:"selling price ₹1,399. Confirm personalization options"},
+ {id:"resin-thumbs-frame",name:"Resin Thumbs Frame 9×12 with Metal Stand",cat:"Photo Frames",price:2800,icon:"🖼️",note:"selling price ₹2,800"},
+ {id:"resin-chhalla-key",name:"Resin Chhalla Key",cat:"Personalized Gifts",price:449,icon:"🔑",note:"selling price ₹449"},
+ {id:"wooden-led-frame",name:"Wooden LED Light Frame",cat:"Photo Frames",price:1199,icon:"✨",note:"selling price ₹1,199"},
+ {id:"custom-led-frame",name:"Customized LED Gift Frame",cat:"Photo Frames",price:1599,img:"images/red-couple-photo-frame.jpg",icon:"💡",note:"selling price ₹1,599. Heart/round options; confirm colour and design"},
+ {id:"heart-acrylic-standee",name:"Heart-Shaped Acrylic Standee",cat:"Personalized Gifts",price:2299,icon:"💗",note:"selling price ₹2,299"},
+ {id:"nikah-set-red",name:"Royal Customized Nikah Gift Set — Red",cat:"Islamic Gifts",price:null,img:"images/maroon-nikah-gift-set.jpg",icon:"🎀",note:"Price on request. Please ask on Telegram for current price and availability"},
+ {id:"nikah-set-pink",name:"Royal Customized Nikah Gift Set — Pink",cat:"Islamic Gifts",price:null,icon:"🌸",note:"Price on request. Please ask on Telegram for current price and availability"},
+ {id:"black-gold-islamic-set",name:"Black & Gold Islamic Gift Set",cat:"Islamic Gifts",price:null,img:"images/black-gold-islamic-gift-set.jpg",icon:"🌙",note:"Price on request. Confirm set contents and availability"},
+ {id:"name-wall-decor",name:"Customized Name Wall Decor",cat:"Personalized Gifts",price:null,img:"images/custom-name-wall-decor.jpg",icon:"✨",note:"Price on request. Custom name and design details to be confirmed"},
+ {id:"red-photo-frame",name:"Red Couple Photo LED Display",cat:"Photo Frames",price:null,img:"images/red-couple-photo-frame.jpg",icon:"💞",note:"Price on request. Ask for current supplier price and customization details"},
+ {id:"led-gift-lamp",name:"Decorative LED Gift Lamp",cat:"Personalized Gifts",price:null,img:"images/red-led-gift-lamp.jpg",icon:"💡",note:"Price on request. Ask for current price and available designs"},
+ {id:"khatm-bukhari-frame",name:"Khatm-e-Bukhari Customized Frame",cat:"Photo Frames",price:null,img:"images/customized-frame-gi
