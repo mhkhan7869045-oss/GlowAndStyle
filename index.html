@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#a64669">
-<meta name="description" content="Shop thoughtful personalized gifts, Islamic gifts, photo frames and accessories at Glow And Style.">
+<meta name="description" content="Glow And Style - Personalized gifts, Islamic gifts, photo frames and accessories.">
 <link rel="manifest" href="./manifest.json">
 <title>Glow And Style | Beautiful Things, Beautiful Moments</title>
 
@@ -19,82 +18,77 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 body>*{position:relative;z-index:1}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.top-strip{background:linear-gradient(90deg,#84334f,#b05375);color:#fff;text-align:center;font-size:11px;font-weight:700;padding:8px 10px;letter-spacing:.2px}
-header{position:sticky;top:0;z-index:20;background:#fffaf7f5;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 3px 14px #3f2b3210}
+.top-strip{background:linear-gradient(90deg,#84334f,#b05375);color:#fff;text-align:center;font-size:11px;font-weight:700;padding:8px 10px}
+header{position:sticky;top:0;z-index:20;background:#fffaf7f5;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .header-inner{max-width:1180px;margin:auto;padding:10px 14px}
 .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{color:var(--gold);text-decoration:none;font:700 clamp(23px,5vw,32px) Georgia,serif}
-.tagline{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.4px}
+.tagline{margin:3px 0 0;font-size:11px;color:var(--muted)}
 .cart-link{border:1px solid var(--gold2);border-radius:999px;background:#fff;padding:8px 12px;color:var(--deep);font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap}
 .count{background:var(--rose);color:#fff;border-radius:50px;padding:2px 7px;margin-left:3px}
 .search-row{display:flex;gap:8px;margin-top:10px}
-.search-row input,.search-row select{min-width:0;border:1px solid #dcc4b1;border-radius:12px;background:#fff;padding:11px;color:var(--ink)}
+.search-row input,.search-row select{border:1px solid #dcc4b1;border-radius:12px;background:#fff;padding:11px;min-width:0}
 .search-row input{flex:1}
-.search-row select{max-width:145px;font-size:12px}
-.nav{display:flex;gap:7px;overflow:auto;padding:10px 0 2px;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
+.search-row select{max-width:48%;font-size:12px}
+.nav{display:flex;gap:7px;overflow:auto;padding:10px 0 2px}
 .nav a{white-space:nowrap;text-decoration:none;border:1px solid #efd3dd;border-radius:30px;background:#fdf1f5;color:var(--rose);font-weight:700;font-size:12px;padding:7px 11px}
 main{max-width:1180px;margin:auto;padding:16px 14px 28px}
 .hero{background:linear-gradient(135deg,#fffaf6f2,#fff1f5f2);border:1px solid var(--gold2);border-radius:20px;padding:28px 18px;text-align:center;box-shadow:var(--shadow)}
-.hero .eyebrow{font-size:11px;letter-spacing:2px;color:var(--rose);font-weight:700}
 .hero h1{font:700 clamp(27px,6vw,42px) Georgia,serif;color:var(--gold);margin:9px 0}
 .hero p{font-size:14px;line-height:1.7;color:#654c54;max-width:650px;margin:8px auto}
-.hero .mini{font-size:12px;color:var(--deep);font-weight:700;margin:14px 0}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--rose);font-weight:800}
+.mini{font-size:11px;color:var(--deep);font-weight:700;margin:15px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:30px;padding:12px 20px;background:linear-gradient(135deg,#a65a72,#c78b54);color:white;text-decoration:none;font-weight:700;font-size:13px}
 .btn-outline{border:1px solid #d9c3c9;background:#fff6f8;color:var(--deep);border-radius:30px;padding:10px 16px;font-weight:700}
 .section{margin-top:27px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .section-title{font:700 clamp(20px,5vw,26px) Georgia,serif;color:var(--gold);margin:0}
 .subtle{font-size:12px;color:var(--muted);line-height:1.6}
 .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .category{border:1px solid #e4c69c;border-radius:15px;background:#fdf0f4ed;color:var(--deep);padding:15px 9px;text-align:center;font-size:13px;font-weight:700;text-decoration:none}
 .category.active{background:var(--rose);color:white}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{min-width:0;display:flex;flex-direction:column;justify-content:space-between;background:#ffffffed;border:1px solid #ebd7b8;border-radius:17px;padding:10px;box-shadow:var(--shadow)}
+.card{display:flex;flex-direction:column;justify-content:space-between;background:#ffffffed;border:1px solid #ebd7b8;border-radius:17px;padding:10px;box-shadow:var(--shadow);min-width:0}
 .photo{height:158px;width:100%;border-radius:12px;overflow:hidden;background:#fff6f2;border:1px solid #f3e4d8;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
 .photo img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
-.photo-placeholder{font-size:42px;color:var(--rose);background:linear-gradient(145deg,#fceef3,#fff7f0);width:100%;height:100%;display:grid;place-items:center}
-.cat-tag{display:inline-block;font-size:10px;font-weight:700;color:var(--muted);background:#fdf3ec;padding:4px 8px;border-radius:30px;margin-bottom:6px}
+.photo-placeholder{font-size:42px;width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(145deg,#fceef3,#fff7f0)}
+.cat-tag{display:inline-block;background:#fff1f5;color:var(--rose);font-size:10px;font-weight:700;border-radius:20px;padding:4px 8px;margin-bottom:6px}
 .product-name{font-size:13px;line-height:1.4;color:var(--deep);margin:0 0 6px;min-height:36px}
 .price{font-size:16px;font-weight:800;color:#794e24;margin:4px 0}
-.price-note{font-size:11px;color:var(--muted);margin:4px 0 9px;line-height:1.45}
+.price-note{font-size:11px;color:var(--muted);margin:5px 0;min-height:15px}
 .card-actions{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:7px;margin-top:8px}
 .add{border:0;border-radius:30px;background:var(--rose);color:white;padding:10px 7px;font-size:12px;font-weight:700}
 .heart{border:1px solid #e7c8d2;border-radius:50%;background:#fff6f8;color:var(--rose);font-size:17px}
-.info{background:#fffaf7ed;border:1px solid #e4cda7;border-radius:18px;padding:18px 15px;text-align:center;line-height:1.7;box-shadow:var(--shadow)}
-.info p{font-size:13px}
+.wa-order{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;padding:10px 9px;border-radius:30px;background:linear-gradient(135deg,#25d366,#159b50);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+.info{background:#fffaf7ed;border:1px solid #e4cda7;border-radius:18px;padding:18px 15px;text-align:center;line-height:1.7}
 .panel{background:#ffffffed;border:1px solid var(--gold2);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
-.cart-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #f0e4dc}
-.cart-name{font-size:13px;font-weight:700}
-.cart-meta{font-size:11px;color:var(--muted);margin-top:4px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:28px;height:28px;border:0;border-radius:50%;background:#f5dce6;color:var(--deep);font-weight:800}
-.remove{border:1px solid #f1c8c8;background:#fff5f5;color:#a22;border-radius:20px;padding:5px 9px;font-size:11px}
+.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:13px}
 .total{font-weight:800;text-align:right;font-size:17px;margin:14px 0 8px}
 .cart-actions{display:flex;flex-direction:column;gap:9px;margin-top:12px}
-.policy{font-size:11px;color:var(--muted);line-height:1.7;text-align:center;margin:13px 0 0}
-.empty{text-align:center;color:var(--muted);padding:16px;font-size:13px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}
+.cart-name{font-weight:700;color:var(--deep);line-height:1.4}
+.cart-meta{font-size:11px;color:var(--muted);margin-top:4px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty button{border:1px solid #e7c8d2;background:#fff6f8;color:var(--deep);border-radius:8px;padding:4px 9px}
+.qty .remove{font-size:10px;color:#a33;background:#fff;border-color:#e9caca}
+.policy{text-align:center;font-size:11px;color:var(--deep);line-height:1.6;margin-top:18px}
+.toast{font-size:12px;color:var(--rose);font-weight:700;text-align:center;margin-top:8px;min-height:16px}
 footer{background:#4f3540;color:white;text-align:center;padding:24px 14px;margin-top:30px;font-size:12px;line-height:1.9}
-footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
-.floating{position:fixed;right:14px;bottom:84px;z-index:25;background:#229e5b;color:white;border-radius:50px;padding:12px 15px;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 5px 18px #0002}
-.bottom-nav{position:fixed;z-index:24;bottom:0;left:0;right:0;background:#fffaf7f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+.floating{position:fixed;right:14px;bottom:84px;z-index:25;background:#229e5b;color:white;border-radius:50px;padding:12px 15px;text-decoration:none;font-size:12px;font-weight:800}
+.bottom-nav{position:fixed;z-index:24;bottom:0;left:0;right:0;background:#fffaf7f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px}
 .bottom-nav a{color:var(--deep);text-decoration:none;text-align:center;font-size:10px;font-weight:700}
-.bottom-nav span{display:block;font-size:18px;margin-bottom:2px}
+.bottom-nav span{display:block;font-size:18px}
 .modal{display:none;position:fixed;inset:0;background:#1c1016d9;z-index:50;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .modal-box{background:#fffaf7;border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:15px}
-.modal-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.modal-close{border:0;border-radius:50%;width:34px;height:34px;background:#f5dce6;color:var(--deep);font-size:20px}
-.modal-gallery{display:flex;align-items:center;gap:7px}
-.modal-img{width:100%;max-height:55vh;object-fit:contain;background:#fff;border-radius:12px;margin-top:10px;flex:1;min-width:0;touch-action:pan-y;transition:transform .2s ease;cursor:zoom-in}
-.modal-img.zoomed{transform:scale(1.35);cursor:zoom-out}
-.modal-gallery button{padding:8px 12px}
-.modal-title{font:700 20px Georgia,serif;color:var(--deep);margin:12px 0 5px}
-.toast{min-height:18px;color:var(--rose);font-size:12px;text-align:center;margin-top:8px}
-.wa-order{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;padding:10px 9px;border:1px solid #b7e2c8;border-radius:30px;background:linear-gradient(135deg,#25d366,#159b50);color:#fff;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 3px 10px #159b5030}
+.modal-top{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-family:Georgia,serif}
+.modal-close{border:0;background:#f8e8ed;color:var(--deep);border-radius:50%;width:34px;height:34px;font-size:23px}
+.modal-gallery{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:8px;align-items:center}
+.modal-img{width:100%;max-height:55vh;object-fit:contain;background:#fff;border-radius:12px;margin-top:10px}
+.modal-title{color:var(--deep);font-size:17px}
 .modal-wa{margin-top:12px}
-@media(min-width:640px){.categories{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.photo{height:195px}.cart-actions{flex-direction:row}.cart-actions>*{flex:1}}
-@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.photo{height:215px}.header-inner{padding-left:20px;padding-right:20px}}
+@media(min-width:640px){.categories{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:195px}.cart-actions{flex-direction:row}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:215px}}
 </style>
 </head>
 
@@ -119,12 +113,7 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
    </select>
   </div>
   <nav class="nav">
-   <a href="#home">Home</a>
-   <a href="#categories">Categories</a>
-   <a href="#products">Shop</a>
-   <a href="#cart">My Cart</a>
-   <a href="#about">About</a>
-   <a href="#contact">Telegram</a>
+   <a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Shop</a><a href="#cart">My Cart</a><a href="#about">About</a><a href="#contact">Telegram</a>
   </nav>
  </div>
 </header>
@@ -133,7 +122,7 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
  <section class="hero" id="home">
   <div class="eyebrow">WELCOME TO OUR LITTLE BOUTIQUE</div>
   <h1>Make Every Moment Special 💗</h1>
-  <p>Discover thoughtful personalized gifts, Islamic gifts, photo frames and lovely everyday accessories — selected to make gifting more meaningful.</p>
+  <p>Discover thoughtful personalized gifts, Islamic gifts, photo frames and lovely everyday accessories.</p>
   <div class="mini">Booking Confirmed Only After Payment • No Booking Without Payment</div>
   <a class="btn" href="#products">Explore Collection</a>
  </section>
@@ -150,10 +139,7 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
  </section>
 
  <section class="section" id="products">
-  <div class="section-head">
-   <h2 class="section-title">Our Collection</h2>
-   <button class="btn-outline" id="reset">Show All</button>
-  </div>
+  <div class="section-head"><h2 class="section-title">Our Collection</h2><button class="btn-outline" id="reset">Show All</button></div>
   <p class="subtle">Tap a product photo to view it larger. Add your favourites to the cart and prepare an order message for Telegram.</p>
   <div class="grid" id="productGrid"></div>
  </section>
@@ -168,7 +154,7 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
     <button class="btn-outline" id="clearCart">Clear Cart</button>
    </div>
    <div class="toast" id="status"></div>
-   <p class="policy">No online payment gateway is connected to this website. The order button opens Telegram with your order details; you must choose the recipient and send the message yourself.<br><strong>Booking Confirmed Only After Payment. No Booking Without Payment.</strong><br>Delivery charges and availability will be confirmed before payment.</p>
+   <p class="policy"><strong>Booking Confirmed Only After Payment. No Booking Without Payment.</strong></p>
   </div>
  </section>
 
@@ -176,7 +162,6 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
   <div class="info">
    <h2 class="section-title">About Glow And Style</h2>
    <p>Welcome to Glow And Style — a small online boutique for thoughtful gifts, personalized keepsakes, Islamic gifts and everyday accessories.</p>
-   <p>We want every gift to carry a little extra meaning. Thank you for supporting our store. 💗</p>
   </div>
  </section>
 
@@ -184,19 +169,19 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
   <div class="info">
    <h2 class="section-title">Connect With Us 💌</h2>
    <p>For product questions, customization details, delivery information and order assistance, visit our Telegram channel.</p>
-   <a class="btn" href="https://telegram.me/Glowandstyle1234" target="_blank" rel="noopener">Visit Glow And Style on Telegram</a>
+   <a class="btn" href="https://t.me/Glowandstyle1234" target="_blank" rel="noopener">Visit Glow And Style on Telegram</a>
   </div>
  </section>
 </main>
 
 <footer>
- <strong>Glow And Style ✨</strong>
+ <strong>Glow And Style ✨</strong><br>
  Beautiful Things • Beautiful Moments<br>
  Orders and enquiries through Telegram<br>
  © 2026 Glow And Style. All Rights Reserved.
 </footer>
 
-<a class="floating" href="https://telegram.me/Glowandstyle1234" target="_blank" rel="noopener">✈ Telegram</a>
+<a class="floating" href="https://t.me/Glowandstyle1234" target="_blank" rel="noopener">✈ Telegram</a>
 
 <nav class="bottom-nav">
  <a href="#home"><span>⌂</span>Home</a>
@@ -206,16 +191,13 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
  <a href="#contact"><span>✈</span>Telegram</a>
 </nav>
 
-<div class="modal" id="imageModal" aria-modal="true" role="dialog">
+<div class="modal" id="imageModal">
  <div class="modal-box">
-  <div class="modal-top">
-   <strong>Glow And Style</strong>
-   <button class="modal-close" id="closeModal" aria-label="Close">×</button>
-  </div>
+  <div class="modal-top"><strong>Glow And Style</strong><button class="modal-close" id="closeModal">×</button></div>
   <div class="modal-gallery">
-   <button class="btn-outline" id="prevSlide" aria-label="Previous photo">‹</button>
+   <button class="btn-outline" id="prevSlide">‹</button>
    <img class="modal-img" id="modalImage" alt="">
-   <button class="btn-outline" id="nextSlide" aria-label="Next photo">›</button>
+   <button class="btn-outline" id="nextSlide">›</button>
   </div>
   <div class="subtle" id="slideCount"></div>
   <h3 class="modal-title" id="modalTitle"></h3>
@@ -226,7 +208,7 @@ footer strong{display:block;font:700 23px Georgia,serif;color:#f6d68c}
 </div>
 
 <script>
-const TG="https://telegram.me/Glowandstyle1234";
+const TG="https://t.me/Glowandstyle1234";
 const WA_NUMBER="919494435505";
 
 function whatsappOrderUrl(p){
@@ -234,328 +216,67 @@ function whatsappOrderUrl(p){
  const message="Hello Glow And Style! I would like to order/enquire about:\nProduct: "+p.name+"\n"+price+"\nPlease confirm availability, customization and delivery details.\nBooking Confirmed Only After Payment.\nNo Booking Without Payment.";
  return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message);
 }
-
 function whatsappButton(p){
  return `<a class="wa-order" href="${whatsappOrderUrl(p)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">☘ Order on WhatsApp</a>`;
 }
 
 const products=[
  {id:"nikah-pen",name:"Customized Nikah Pen — Single",cat:"Accessories",price:449,icon:"🖊️",note:"Single customized pen"},
- {id:"ring-watch",name:"Stylish Ring Watch",cat:"Accessories",price:599,imgs:["images/ring-watch.jpg","images/ring-watch-collection.jpg"],icon:"💍",note:"Multiple designs and colours; confirm availability before ordering"},
- {id:"temp-bottle",name:"Temperature Display Bottle",cat:"Home & Lifestyle",price:500,imgs:["images/temperature-bottle-display.jpg","images/temperature-bottle-colours.jpg","images/personalized-temperature-bottles.jpg"],icon:"🥤",note:"Colours/designs subject to availability"},
+ {id:"ring-watch",name:"Stylish Ring Watch",cat:"Accessories",price:599,imgs:["images/ring-watch.jpg","images/ring-watch-collection.jpg"],icon:"💍",note:"Multiple designs and colours"},
+ {id:"temp-bottle",name:"Temperature Display Bottle",cat:"Home & Lifestyle",price:500,imgs:["images/temperature-bottle-display.jpg","images/temperature-bottle-colours.jpg"],icon:"🥤",note:"Colours subject to availability"},
  {id:"ja-namaz-single",name:"Personalized Name Ja-Namaz — Single",cat:"Islamic Gifts",price:899,icon:"🌙",note:""},
  {id:"ja-namaz-couple",name:"Personalized Name Ja-Namaz — Couple Set",cat:"Islamic Gifts",price:1799,icon:"🌙",note:""},
  {id:"nakado-dupatta",name:"Nakado Dupatta",cat:"Accessories",price:1899,icon:"🧣",note:""},
- {id:"blue-quran-box",name:"Blue Quran Box / Islamic Gift Set",cat:"Islamic Gifts",price:1699,icon:"📖",note:"Confirm exact colour/design before ordering"},
- {id:"diamond-watch-set",name:"Diamond Box Watch & Jewellery Gift Set",cat:"Accessories",price:999,icon:"🎁",note:"Please confirm available design"},
- {id:"round-crystal-frame",name:"Round Crystal-Style Customized Frame",cat:"Photo Frames",price:1499,icon:"🖼️",note:"Customization details to be confirmed"},
- {id:"crystal-frame-pair",name:"Personalized Crystal Frame Pair — Heart & Oval",cat:"Photo Frames",price:1699,icon:"💗",note:""},
- {id:"remote-light-pillow",name:"16-Colour Remote Light Pillow",cat:"Personalized Gifts",price:999,img:"images/heart-shaped-personalized-frames.jpg",icon:"💗",note:"Confirm colour/design availability"},
+ {id:"blue-quran-box",name:"Blue Quran Box / Islamic Gift Set",cat:"Islamic Gifts",price:1699,icon:"📖",note:"Confirm colour/design"},
+ {id:"diamond-watch-set",name:"Diamond Box Watch & Jewellery Gift Set",cat:"Accessories",price:999,icon:"🎁",note:"Please confirm design"},
+ {id:"round-crystal-frame",name:"Round Crystal-Style Customized Frame",cat:"Photo Frames",price:1499,icon:"🖼️",note:"Customization to be confirmed"},
+ {id:"crystal-frame-pair",name:"Personalized Crystal Frame Pair — Heart & Oval",cat:"Photo Frames",price:1699,icon:"💗",note:""}
+];
+
+products.push(
+ {id:"remote-light-pillow",name:"16-Colour Remote Light Pillow",cat:"Personalized Gifts",price:999,icon:"💗",note:"Confirm colour/design"},
  {id:"rehal-quran",name:"Rehal Box with Quran Shareef",cat:"Islamic Gifts",price:2499,img:"images/red-quran-gift-box.png",icon:"📖",note:""},
  {id:"rotating-couple-frame",name:"Luxury Rotating Couple Photo Frame",cat:"Photo Frames",price:799,icon:"💞",note:""},
  {id:"bottle-mugs",name:"Bottle + 3 Mugs Gift Set",cat:"Home & Lifestyle",price:699,icon:"☕",note:""},
- {id:"heart-name-gift",name:"Customized Heart Name Gift",cat:"Personalized Gifts",price:1399,img:"images/pink-heart-personalized-frame.jpg",icon:"💝",note:"Confirm personalization options"},
+ {id:"heart-name-gift",name:"Customized Heart Name Gift",cat:"Personalized Gifts",price:1399,img:"images/pink-heart-personalized-frame.jpg",icon:"💝",note:"Confirm personalization"},
  {id:"resin-thumbs-frame",name:"Resin Thumbs Frame 9×12 with Metal Stand",cat:"Photo Frames",price:2800,icon:"🖼️",note:""},
  {id:"resin-chhalla-key",name:"Resin Chhalla Key",cat:"Personalized Gifts",price:449,icon:"🔑",note:""},
  {id:"wooden-led-frame",name:"Wooden LED Light Frame",cat:"Photo Frames",price:1199,icon:"✨",note:""},
- {id:"custom-led-frame",name:"Customized LED Gift Frame",cat:"Photo Frames",price:1599,img:"images/red-couple-photo-frame.jpg",icon:"💡",note:"Heart/round options; confirm colour and design"},
+ {id:"custom-led-frame",name:"Customized LED Gift Frame",cat:"Photo Frames",price:1599,img:"images/red-couple-photo-frame.jpg",icon:"💡",note:"Heart/round options"},
  {id:"heart-acrylic-standee",name:"Heart-Shaped Acrylic Standee",cat:"Personalized Gifts",price:2299,icon:"💗",note:""},
- {id:"nikah-set-red",name:"Royal Customized Nikah Gift Set — Red",cat:"Islamic Gifts",price:null,img:"images/maroon-nikah-gift-set.jpg",icon:"🎀",note:"Price on request. Please ask on Telegram for current price and availability"},
- {id:"nikah-set-pink",name:"Royal Customized Nikah Gift Set — Pink",cat:"Islamic Gifts",price:null,icon:"🌸",note:"Price on request. Please ask on Telegram for current price and availability"},
- {id:"black-gold-islamic-set",name:"Black & Gold Islamic Gift Set",cat:"Islamic Gifts",price:null,img:"images/black-gold-islamic-gift-set.jpg",icon:"🌙",note:"Price on request. Confirm set contents and availability"},
- {id:"name-wall-decor",name:"Customized Name Wall Decor",cat:"Personalized Gifts",price:null,img:"images/custom-name-wall-decor.jpg",icon:"✨",note:"Price on request. Custom name and design details to be confirmed"},
- {id:"red-photo-frame",name:"Red Couple Photo LED Display",cat:"Photo Frames",price:null,img:"images/red-couple-photo-frame.jpg",icon:"💞",note:"Price on request. Ask for current supplier price and customization details"},
- {id:"led-gift-lamp",name:"Decorative LED Gift Lamp",cat:"Personalized Gifts",price:null,img:"images/red-led-gift-lamp.jpg",icon:"💡",note:"Price on request. Ask for current price and available designs"},
- {id:"khatm-bukhari-frame",name:"Khatm-e-Bukhari Customized Frame",cat:"Photo Frames",price:null,img:"images/customized-frame-gift.jpg",icon:"🖼️",note:"Price on request. Confirm name, design and delivery details"},
- {id:"gift-hamper",name:"Gift Hamper",cat:"Personalized Gifts",price:null,img:"images/gift-hamper.jpg",icon:"🎁",note:"Price on request. Contents and availability to be confirmed"},
- {id:"gold-name-decor",name:"Gold Name Decor",cat:"Personalized Gifts",price:null,img:"images/gold-name-decor.jpg",icon:"✨",note:"Price on request. Confirm name/design and current price"},
- {id:"wedding-led-1",name:"Personalized Wedding LED Photo Frame — Design 1",cat:"Photo Frames",price:1299,img:"images/personalized-wedding-frame-led-1.JPG",icon:"💡",note:"Confirm customization and delivery details"},
- {id:"wedding-led-2",name:"Personalized Wedding LED Photo Frame — Design 2",cat:"Photo Frames",price:1299,img:"images/personalized-wedding-frame-led-2.JPG",icon:"💡",note:"Confirm customization and delivery details"},
+ {id:"nikah-set-red",name:"Royal Customized Nikah Gift Set — Red",cat:"Islamic Gifts",price:null,img:"images/maroon-nikah-gift-set.jpg",icon:"🎀",note:"Price on request"},
+ {id:"nikah-set-pink",name:"Royal Customized Nikah Gift Set — Pink",cat:"Islamic Gifts",price:null,icon:"🌸",note:"Price on request"},
+ {id:"black-gold-islamic-set",name:"Black & Gold Islamic Gift Set",cat:"Islamic Gifts",price:null,img:"images/black-gold-islamic-gift-set.jpg",icon:"🌙",note:"Price on request"},
+ {id:"name-wall-decor",name:"Customized Name Wall Decor",cat:"Personalized Gifts",price:null,img:"images/custom-name-wall-decor.jpg",icon:"✨",note:"Price on request"},
+ {id:"red-photo-frame",name:"Red Couple Photo LED Display",cat:"Photo Frames",price:null,img:"images/red-couple-photo-frame.jpg",icon:"💞",note:"Price on request"},
+ {id:"led-gift-lamp",name:"Decorative LED Gift Lamp",cat:"Personalized Gifts",price:null,img:"images/red-led-gift-lamp.jpg",icon:"💡",note:"Price on request"},
+ {id:"khatm-bukhari-frame",name:"Khatm-e-Bukhari Customized Frame",cat:"Photo Frames",price:null,img:"images/customized-frame-gift.jpg",icon:"🖼️",note:"Price on request"},
+ {id:"gift-hamper",name:"Gift Hamper",cat:"Personalized Gifts",price:null,img:"images/gift-hamper.jpg",icon:"🎁",note:"Price on request"},
+ {id:"gold-name-decor",name:"Gold Name Decor",cat:"Personalized Gifts",price:null,img:"images/gold-name-decor.jpg",icon:"✨",note:"Price on request"},
+ {id:"wedding-led-1",name:"Personalized Wedding LED Photo Frame — Design 1",cat:"Photo Frames",price:1299,img:"images/personalized-wedding-frame-led-1.JPG",icon:"💡",note:"Confirm customization"},
+ {id:"wedding-led-2",name:"Personalized Wedding LED Photo Frame — Design 2",cat:"Photo Frames",price:1299,img:"images/personalized-wedding-frame-led-2.JPG",icon:"💡",note:"Confirm customization"},
  {id:"rotating-frame",name:"Luxury Rotating Photo Frame",cat:"Photo Frames",price:1250,icon:"🖼️",note:""},
  {id:"led-touch-lamp",name:"LED Touch Lamp",cat:"Home & Lifestyle",price:799,icon:"💡",note:""},
  {id:"acrylic-night-lamp",name:"Customized Acrylic Night Lamp",cat:"Personalized Gifts",price:699,icon:"🌙",note:""},
- {id:"zari-pen-keychain",name:"Name-Printed Zari Pen & Keychain",cat:"Personalized Gifts",price:null,icon:"🖊️",note:"please enquire"},
- {id:"rihal-bookmark",name:"Rihal + Bookmark Set",cat:"Islamic Gifts",price:null,icon:"📖",note:"please enquire"},
  {id:"name-mug",name:"Personalized Name Mug",cat:"Personalized Gifts",price:450,icon:"☕",note:""},
  {id:"couple-watches",name:"Personalized Couple Watches",cat:"Accessories",price:1199,icon:"⌚",note:""},
  {id:"frame-thamas",name:"Frame Thamas Wedding Frame",cat:"Photo Frames",price:1399,icon:"🖼️",note:""}
-];
+);
 
-let cart=JSON.parse(localStorage.getItem("gas_cart")||"[]");
-let wishlist=JSON.parse(localStorage.getItem("gas_wishlist")||"[]");
+function safeLoad(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key)||"null");
+  return Array.isArray(value)?value:fallback;
+ }catch(e){return fallback;}
+}
+
+let cart=safeLoad("gas_cart",[])
+ .filter(x=>x&&typeof x.id==="string"&&Number.isFinite(Number(x.qty))&&Number(x.qty)>0)
+ .map(x=>({id:x.id,qty:Math.floor(Number(x.qty))}))
+ .filter(x=>products.some(p=>p.id===x.id));
+
+let wishlist=safeLoad("gas_wishlist",[]).filter(id=>products.some(p=>p.id===id));
 
 const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-function productImages(p){return p.imgs||(p.img?[p.img]:[])}
-
-function drawProducts(){
- const term=document.getElementById("search").value.toLowerCase().trim();
- const cat=document.getElementById("filter").value;
-
- const shown=products.filter(p=>(p.name+" "+p.cat).toLowerCase().includes(term)&&(cat==="All"||p.cat===cat));
-
- document.querySelectorAll(".category").forEach(a=>a.classList.toggle("active",a.dataset.cat===cat));
-
- const grid=document.getElementById("productGrid");
-
- if(!shown.length){
-  grid.innerHTML='<div class="empty">No matching products found.</div>';
-  return;
- }
-
- grid.innerHTML=shown.map(p=>{
-  const imgs=productImages(p),img=imgs[0];
-
-  return `<article class="card">
-   <div>
-    <div class="photo">
-     ${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onclick="openProduct('${p.id}')" onerror="this.parentElement.innerHTML='<div class=photo-placeholder>${esc(p.icon)}</div>'">`:`<div class="photo-placeholder">${esc(p.icon)}</div>`}
-    </div>
-    <span class="cat-tag">${esc(p.cat)}</span>
-    <h3 class="product-name">${esc(p.name)}</h3>
-    <div class="price">${p.price===null?"Price on Request":money(p.price)}</div>
-    <p class="price-note">${esc(p.note)}</p>
-   </div>
-   <div class="card-actions">
-    <button class="add" onclick="addCart('${p.id}')">Add to Cart +</button>
-    <button class="heart" aria-label="Wishlist" onclick="toggleWish('${p.id}')">${wishlist.includes(p.id)?"♥":"♡"}</button>
-   </div>
-   ${whatsappButton(p)}
-  </article>`;
- }).join("");
-}
-
-function persist(){
- localStorage.setItem("gas_cart",JSON.stringify(cart));
- localStorage.setItem("gas_wishlist",JSON.stringify(wishlist));
-}
-
-function addCart(id){
- const p=products.find(x=>x.id===id);
- const item=cart.find(x=>x.id===id);
- if(item)item.qty++;
- else cart.push({id,qty:1});
- persist();
- drawCart();
- document.getElementById("status").textContent="Added to your cart.";
-}
-
-function toggleWish(id){
- wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);
- persist();
- drawProducts();
-}
-
-function drawCart(){
- const box=document.getElementById("cartItems");
- const count=cart.reduce((s,x)=>s+x.qty,0);
- document.getElementById("cartCount").textContent=count;
-
- if(!cart.length){
-  box.innerHTML='<div class="empty">Your cart is empty. Explore the collection to add a gift.</div>';
-  document.getElementById("total").textContent="Total: ₹0";
-  return;
- }
-
- box.innerHTML=cart.map(row=>{
-  const p=products.find(x=>x.id===row.id);
-  return `<div class="cart-row">
-   <div>
-    <div class="cart-name">${esc(p.name)}</div>
-    <div class="cart-meta">${p.price===null?"Price on Request":money(p.price)+" each"}</div>
-    <div class="qty">
-     <button onclick="changeQty('${p.id}',-1)">−</button>
-     <strong>${row.qty}</strong>
-     <button onclick="changeQty('${p.id}',1)">+</button>
-     <button class="remove" onclick="removeCart('${p.id}')">Remove</button>
-    </div>
-   </div>
-   <strong>${p.price===null?"—":money(p.price*row.qty)}</strong>
-  </div>`;
- }).join("");
-
- const total=cart.reduce((s,row)=>{
-  const p=products.find(x=>x.id===row.id);
-  return s+(p.price===null?0:p.price*row.qty);
- },0);
-
- const hasReq=cart.some(row=>products.find(p=>p.id===row.id).price===null);
-
- document.getElementById("total").textContent="Total: "+money(total)+(hasReq?" + items priced on request":"");
-}
-
-function changeQty(id,n){
- const row=cart.find(x=>x.id===id);
- if(!row)return;
- row.qty+=n;
- if(row.qty<1)cart=cart.filter(x=>x.id!==id);
- persist();
- drawCart();
-}
-
-function removeCart(id){
- cart=cart.filter(x=>x.id!==id);
- persist();
- drawCart();
-}
-
-function clearCart(){
- cart=[];
- persist();
- drawCart();
- document.getElementById("status").textContent="Cart cleared.";
-}
-
-/* UPDATED TELEGRAM ORDER FUNCTION */
-function sendOrder(){
- if(!cart.length){
-  document.getElementById("status").textContent="Please add a product first.";
-  return;
- }
-
- let msg="Hello Glow And Style! I would like to enquire/place an order:\n\n";
- let total=0,hasReq=false;
-
- cart.forEach((row,i)=>{
-  const p=products.find(x=>x.id===row.id);
-  msg+=(i+1)+". "+p.name+"\nQuantity: "+row.qty+"\n";
-
-  if(p.price===null){
-   msg+="Price: Please confirm\n\n";
-   hasReq=true;
-  }else{
-   msg+="Price: "+money(p.price*row.qty)+"\n\n";
-   total+=p.price*row.qty;
-  }
- });
-
- msg+="Subtotal of priced items: "+money(total)+"\n";
- if(hasReq)msg+="Some item prices need confirmation.\n";
-
- msg+="Please confirm delivery charges and availability.\n";
- msg+="Booking Confirmed Only After Payment.\n";
- msg+="No Booking Without Payment.";
-
- const url="https://t.me/share/url?url="
-  +encodeURIComponent("https://t.me/Glowandstyle1234")
-  +"&text="+encodeURIComponent(msg);
-
- const opened=window.open(url,"_blank");
-
- if(!opened){
-  window.location.href=url;
- }
-
- document.getElementById("status").textContent=
-  "Opening Telegram. Choose the recipient and send your order message.";
-}
-
-let modalSlides=[],modalIndex=0;
-
-function showModalSlide(){
- const im=document.getElementById("modalImage");
-
- if(modalSlides.length){
-  im.src=modalSlides[modalIndex];
-  im.style.display="block";
-  im.classList.remove("zoomed");
- }else{
-  im.removeAttribute("src");
-  im.style.display="none";
- }
-
- document.getElementById("slideCount").textContent=modalSlides.length>1?(modalIndex+1)+" / "+modalSlides.length:"";
- document.getElementById("prevSlide").style.visibility=modalSlides.length>1?"visible":"hidden";
- document.getElementById("nextSlide").style.visibility=modalSlides.length>1?"visible":"hidden";
-}
-
-function openProduct(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
-
- modalSlides=productImages(p);
- modalIndex=0;
-
- document.getElementById("modalTitle").textContent=p.name;
- document.getElementById("modalPrice").textContent=p.price===null?"Price on Request":money(p.price);
- document.getElementById("modalNote").textContent=p.note;
- document.getElementById("modalWhatsApp").href=whatsappOrderUrl(p);
-
- showModalSlide();
- document.getElementById("imageModal").classList.add("open");
-}
-
-document.getElementById("prevSlide").onclick=()=>{
- if(modalSlides.length){
-  modalIndex=(modalIndex-1+modalSlides.length)%modalSlides.length;
-  showModalSlide();
- }
-};
-
-document.getElementById("nextSlide").onclick=()=>{
- if(modalSlides.length){
-  modalIndex=(modalIndex+1)%modalSlides.length;
-  showModalSlide();
- }
-};
-
-const modalImage=document.getElementById("modalImage");
-modalImage.addEventListener("click",()=>modalImage.classList.toggle("zoomed"));
-
-let touchStartX=0;
-
-modalImage.addEventListener("touchstart",e=>{
- touchStartX=e.changedTouches[0].screenX;
-},{passive:true});
-
-modalImage.addEventListener("touchend",e=>{
- const dx=e.changedTouches[0].screenX-touchStartX;
- if(Math.abs(dx)>45&&modalSlides.length>1){
-  modalIndex=(modalIndex+(dx<0?1:-1)+modalSlides.length)%modalSlides.length;
-  showModalSlide();
- }
-},{passive:true});
-
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")document.getElementById("imageModal").classList.remove("open");
-});
-
-document.getElementById("closeModal").onclick=()=>{
- document.getElementById("imageModal").classList.remove("open");
-};
-
-document.getElementById("imageModal").onclick=e=>{
- if(e.target.id==="imageModal")e.currentTarget.classList.remove("open");
-};
-
-document.getElementById("search").addEventListener("input",drawProducts);
-document.getElementById("filter").addEventListener("change",drawProducts);
-
-document.getElementById("reset").onclick=()=>{
- document.getElementById("search").value="";
- document.getElementById("filter").value="All";
- drawProducts();
-};
-
-document.querySelectorAll(".category").forEach(a=>{
- a.addEventListener("click",()=>{
-  document.getElementById("filter").value=a.dataset.cat;
-  drawProducts();
- });
-});
-
-document.getElementById("sendOrder").onclick=sendOrder;
-document.getElementById("clearCart").onclick=clearCart;
-
-drawProducts();
-drawCart();
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
- });
-}
-</script>
-</body>
-</html>
+function
