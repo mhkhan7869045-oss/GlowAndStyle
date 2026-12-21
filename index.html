@@ -150,8 +150,9 @@ footer{background:#4f3540;color:white;text-align:center;padding:24px 14px;margin
    <div id="cartItems"><div class="empty">Your cart is empty.</div></div>
    <div class="total" id="total">Total: ₹0</div>
    <div class="cart-actions">
-    <button class="btn" id="sendOrder">Prepare Order on Telegram</button>
-    <button class="btn-outline" id="clearCart">Clear Cart</button>
+ <button class="btn" id="sendOrder">Prepare Order on Telegram</button>
+ <button class="wa-order" id="sendOrderWhatsApp" type="button">Order on WhatsApp</button>
+ <button class="btn-outline" id="clearCart">Clear Cart</button>
    </div>
    <div class="toast" id="status"></div>
    <p class="policy"><strong>Booking Confirmed Only After Payment. No Booking Without Payment.</strong></p>
@@ -456,6 +457,36 @@ function sendOrder(){
   window.location.href=url;
 }
 
+ 
+function sendCartWhatsApp(){
+  if(!cart.length){
+    document.getElementById("status").textContent="Your cart is empty.";
+    return;
+  }
+
+  let msg="Hello Glow And Style! I want to place an order:\n\n";
+  let total=0;
+
+  cart.forEach(item=>{
+    const p=products.find(x=>x.id===item.id);
+    if(!p) return;
+
+    msg+=p.name+" × "+item.qty+" — ";
+    if(p.price===null){
+      msg+="Price on request\n";
+    }else{
+      msg+=money(p.price*item.qty)+"\n";
+      total+=p.price*item.qty;
+    }
+  });
+
+  msg+="\nTotal: "+money(total);
+  msg+="\nBooking Confirmed Only After Payment.";
+  msg+="\nNo Booking Without Payment.";
+
+  const url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(msg);
+  window.location.href=url;
+}
 document.getElementById("productGrid").addEventListener("click",e=>{
   const add=e.target.closest("[data-add]");
   const wish=e.target.closest("[data-wish]");
@@ -511,10 +542,10 @@ document.getElementById("reset").addEventListener("click",()=>{
 
 document.getElementById("clearCart").addEventListener("click",()=>{
   cart=[];
-  drawCart();
+  drawCart(); 
 });
 
-document.getElementById("sendOrder").addEventListener("click",sendOrder);
+document.getElementById("sendOrderWhatsApp").addEventListener("click",sendCartWhatsApp);
 
 document.getElementById("closeModal").addEventListener("click",()=>{
   document.getElementById("imageModal").classList.remove("open");
