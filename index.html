@@ -451,7 +451,7 @@ function sendOrder(){
   msg+="\nBooking Confirmed Only After Payment.";
   msg+="\nNo Booking Without Payment.";
 
-  const url="https://t.me/share/url?url="+
+  const url="https://telegram.me/share/url?url="+
     encodeURIComponent(TG)+"&text="+encodeURIComponent(msg);
 
   window.location.href=url;
