@@ -544,7 +544,7 @@ document.getElementById("clearCart").addEventListener("click",()=>{
   cart=[];
   drawCart(); 
 });
-
+document.getElementById("sendOrder").addEventListener("click",sendOrder);
 document.getElementById("sendOrderWhatsApp").addEventListener("click",sendCartWhatsApp);
 
 document.getElementById("closeModal").addEventListener("click",()=>{
